@@ -1,0 +1,39 @@
+# 审计豁免（不影响 git 跟踪，仅跳过审计扫描）
+# 语法同 .gitignore；用于「要入库但不该被自家规则审」的内容。
+
+# 第三方内置代码（vendor）：构建产物、非本项目编写。
+#   仓库内已不再内置任何第三方副本（tree-sitter 运行时/语法与 js-yaml 均改走 npm 依赖），
+#   故此条不再需要；若将来重新引入 vendored 目录，按目录在此登记豁免。
+
+# 评分参数表：DEFAULT_WEIGHTS / DIMENSION_K 的数字是「维度名 → 参数」映射值，
+#   键名已表意，拆成 WEIGHT_X = 15 这类常量反而割裂表格、降低可读性；
+#   权重另由侧边栏配置项可调，不是散落魔数。
+#   2026-11-01 起改用**细粒度豁免**（路径 : 规则）：只免魔数与冗长函数这两类
+#   「表格本身固有」的命中，其余规则照常审——整文件豁免会让可读性/健壮性问题一起消失。
+lib/score/index.js : readability/magic-number-smart, maintainability/max-function-length  # 维度权重参数表，键名已表意
+
+# Windows 维护 fork 把生成的 lib/client.js 入库，以便从 Git 安装时无需执行构建脚本。
+#   上游规则已对该客户端入口的其它噪音降级；它本来就是 14 个源分片拼接成的单文件入口，
+#   “单函数过长”是构建产物形态，不是可读性改动。只免这一条，其余规则照常审。
+lib/client.js : readability/max-function-length  # 按 PART_ORDER 自动生成的客户端产物
+
+# 3.2.4-local.1 是带预发布标识的合法 SemVer（临时构建版，避免冒充官方 3.2.4 或下一正式版）；
+#   上游的“必须纯 X.Y.Z”正则识别不了“-local.1”后缀，仅对该版本字段规则豁免。
+package.json : npm/version-format-triple  # 合法 SemVer 预发布版本后缀
+
+# 侧边栏设置 UI（lib/client.js，package.json 的 "./client" 入口）：**不再整文件豁免**。
+#   改为**规则声明降级**：audit-rules-nodejs.yml 的 readability/max-file-length 声明
+#   scope_rules: dsh-client-entry → downgrade（仍报、不扣分，不静默排除）。
+#   文件级作用域由 lib/audit/client-entry.js 的 resolveDshClientEntries 读 package.json 推导。
+#   理由：该文件是「零依赖单文件入口」的架构选择（拆分的固有代价），但「架构选择」不等于
+#   「不该被看见」——降级保留可见性与可追溯性，豁免则让事实消失。
+
+# 日期清理工具自身：注释/正则必须含日期示例（20\d{2}-... 匹配模式与示例），
+#   否则工具失去文档价值——no-date-in-comment 对该文件豁免（工具本质）。
+scripts/clean-date-comments.py
+
+# archify 生成的架构图 HTML（按用户要求入库）：它是 **archify 渲染器的产物**，不是本项目源码——
+#   内含内联 <script>（被 security/script-unsafe-inline 拦）与压缩后的内联 JS（复杂度极高）。
+#   这两类命中对生成物没有意义（改不动、也不该改），故整文件豁免审计；
+#   数据源 .archify/*.architecture.json 仍照常受审（那是我们生成的、可改的结构数据）。
+.archify/*.html

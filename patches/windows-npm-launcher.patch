@@ -1,0 +1,111 @@
+--- a/lib/npm/registry.js
++++ b/lib/npm/registry.js
+@@ -35,22 +35,67 @@
+   const probe = (p) => {
+     try { accessSync(p, FS.X_OK); return true; } catch { return false; }
+   };
+-  for (const d of String(env.PATH || '').split(delimiter).filter(Boolean)) {
+-    for (const e of exts) {
+-      const p = join(d, `npm${e}`);
+-      if (probe(p)) return p;
++  const find = (dirs) => {
++    for (const d of dirs) {
++      for (const e of exts) {
++        const p = join(d, `npm${e}`);
++        if (probe(p)) return p;
++      }
+     }
+-  }
++    return '';
++  };
++  const fromPath = find(String(env.PATH || '').split(delimiter).filter(Boolean));
++  if (fromPath) return fromPath;
+   const nodeDir = dirname(String(process.execPath || ''));
+-  // 只查「node 可执行文件旁边」这些位置：node 装在哪，npm 就在哪附近 —— 这比写死
+-  //   /usr/bin、/usr/local/bin 更可靠（换机/容器/Windows 都成立）。
+-  const candidates = [
+-    join(nodeDir, 'npm'),
+-    join(nodeDir, '..', '.local', 'bin', 'npm'),
+-    join(nodeDir, '..', 'bin', 'npm'),
++  // Windows 桌面宿主的 process.execPath 可能是 Electron 启动器（不是 node），
++  // 且 GUI 进程继承的 PATH 可能早于 Node 安装、没有 nodejs 目录；此时继续检查
++  // node 同装位置与标准安装目录，而不是退回裸 `npm`（Windows 下会直接 ENOENT）。
++  const dirs = [
++    ...(nodeDir ? [nodeDir] : []),
++    ...(process.platform === 'win32' ? [
++      env.ProgramFiles && join(env.ProgramFiles, 'nodejs'),
++      env.ProgramW6432 && join(env.ProgramW6432, 'nodejs'),
++      env['ProgramFiles(x86)'] && join(env['ProgramFiles(x86)'], 'nodejs'),
++      env.LOCALAPPDATA && join(env.LOCALAPPDATA, 'Programs', 'nodejs'),
++      env.NVM_SYMLINK,
++      env.NVM_HOME,
++    ].filter(Boolean) : []),
++    ...(nodeDir ? [join(nodeDir, '..', '.local', 'bin'), join(nodeDir, '..', 'bin')] : []),
+   ];
++  return find(dirs) || 'npm';
++}
++
++/**
++ * 从 npm 可执行文件反查真正的 JS 入口（npm-cli.js）。
++ * Windows 的 npm.cmd 只是批处理 shim：spawnSync 不开 shell 时执行 .cmd 会报 EINVAL，
++ * 直接 spawn 无扩展名 npm 会报 ENOENT。改用 node 跑 npm-cli.js 才能稳定启动。
++ */
++function resolveNpmCli(bin = '') {
++  const probe = (p) => {
++    try { accessSync(p, FS.X_OK); return true; } catch { return false; }
++  };
++  const b = String(bin || '');
++  if (!b || b === 'npm') return '';
++  if (b.toLowerCase().endsWith('.js')) return probe(b) ? b : '';
++  const candidates = [];
++  const d = dirname(b);
++  // 标准 Node 安装：<node>/npm.cmd + <node>/node_modules/npm/bin/npm-cli.js
++  candidates.push(join(d, 'node_modules', 'npm', 'bin', 'npm-cli.js'));
+   for (const p of candidates) if (probe(p)) return p;
+-  return 'npm';
++  return '';
++}
++
++/** 找能与 npm-cli.js 配套的 node.exe；找不到时调用方回退到 process.execPath（含 Electron 的 Node 模式）。 */
++function resolveNpmNodeExe(cli = '') {
++  const probe = (p) => {
++    try { accessSync(p, FS.X_OK); return true; } catch { return false; }
++  };
++  if (!cli) return '';
++  const besideNpm = join(dirname(cli), '..', '..', '..', 'node.exe');
++  if (probe(besideNpm)) return besideNpm;
++  const besideHost = join(dirname(String(process.execPath || '')), 'node.exe');
++  if (probe(besideHost)) return besideHost;
++  return '';
+ }
+ 
+ /**
+@@ -83,8 +127,26 @@
+     merged.PATH = `${merged.PATH || ''}${delimiter}${nodeDir}`;
+   }
+   const bin = resolveNpmBin({ env: merged });
++  // Windows：不走无法直接 spawn 的 npm.cmd / 裸 npm，改用配套 node.exe 执行 npm-cli.js。
++  let command = bin;
++  let spawnArgs = args;
++  let spawnEnv = merged;
++  if (process.platform === 'win32') {
++    const cli = resolveNpmCli(bin);
++    if (cli) {
++      const nodeExe = resolveNpmNodeExe(cli);
++      command = nodeExe || String(process.execPath || 'node');
++      spawnArgs = [cli, ...args];
++      if (!nodeExe) spawnEnv = { ...merged, ELECTRON_RUN_AS_NODE: '1' };
++      const commandDir = dirname(command);
++      if (commandDir && !String(spawnEnv.PATH || '').split(delimiter).includes(commandDir)) {
++        spawnEnv.PATH = `${spawnEnv.PATH || ''}${delimiter}${commandDir}`;
++      }
++    }
++  }
+   // maxBuffer 可注入：默认 16MB；测试传极小值（如 1）即可**确定性触发** ENOBUFS 走重试分支 ✓
+-  const runNpmBuf = (buf) => spawnSync(bin, args, {
+-    encoding: 'utf8', timeout: timeoutMs, env: merged, maxBuffer: buf,
++  const runNpmBuf = (buf) => spawnSync(command, spawnArgs, {
++    encoding: 'utf8', timeout: timeoutMs, env: spawnEnv, maxBuffer: buf,
+     ...(cwd ? { cwd } : {}),
+   });
+   const first = Number.isFinite(maxBuffer) && maxBuffer > 0 ? maxBuffer : NPM_MAX_BUFFER;
