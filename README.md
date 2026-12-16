@@ -9,7 +9,7 @@ DSH 的 **git 提交推送插件**：提交、推送、克隆、账号校验、�
 把仓库地址（推荐固定到完整提交）交给有 `plugin_manager` 工具的 DSH 智能体，或粘贴到 DSH 的插件安装入口。若该 profile 已装官方 `dsh-git-push`，先移除它，再调用 `install_bundle`：
 
 ```text
-target: https://github.com/www1223990/dsh-git-push-local.git#<完整提交哈希>
+target: https://github.com/www1223990/dsh-git-push-local.git#22f1b45e7c7b6f26dae72f6d6b7b2cfcad7b545f
 ```
 
 `main` 分支可以用于跟踪最新提交，但提交哈希可复现且可被 DSH 识别为可更新的 Git 源。仓库已包含运行所需的源码、依赖锁文件和 `lib/client.js`，不依赖安装时构建脚本；GitHub/npm 凭据不随仓库分发，新机器仍需配置自己的凭据。详见 [LOCAL-FORK.md](./LOCAL-FORK.md)。

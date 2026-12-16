@@ -25,7 +25,7 @@ Windows 上原版通过 `spawnSync('npm.cmd', ...)` 启动 npm，桌面宿主可
 最省事的做法是直接把下面的话交给另一个 DSH 智能体：
 
 > 请先移除已有的 `dsh-git-push` bundle，再用 `plugin_manager` 的 `install_bundle` 安装下面这个 Git 目标，并确认结果来自 Git 仓库、版本为 `3.2.4-local.1`：
-> `https://github.com/www1223990/dsh-git-push-local.git#<这里替换为完整提交哈希>`
+> `https://github.com/www1223990/dsh-git-push-local.git#22f1b45e7c7b6f26dae72f6d6b7b2cfcad7b545f`
 
 `<提交哈希>` 可在仓库页 Commits 看到，也可以在任一克隆里运行 `git rev-parse HEAD`。固定完整 40 位哈希可复现，DSH 也会把它标记为可更新的 Git 源；想直接跟最新 `main` 可以把 `#<提交哈希>` 换成 `#main`，但每次安装到的内容可能变化。手动安装入口位置取决于 DSH 版本：支持时可在插件页粘贴同一个 Git 地址，或让智能体调用 `plugin_manager` / `install_bundle`（参数名 `target`）。
 
@@ -33,7 +33,7 @@ Windows 上原版通过 `spawnSync('npm.cmd', ...)` 启动 npm，桌面宿主可
 
 1. `plugin_manager` 的 `list_plugins` / `list_bundles` 能看到 `dsh-git-push`，版本 `3.2.4-local.1`，依赖来源是 Git 地址而不是 registry 官方包。
 2. 如果新机器已经配置 GitHub/npm 凭据，可让智能体调用 `git_api` 的 `npm-check`；应返回 `ok: true` 和正确的 npm 用户名。没有配置时先按 DSH 的账号设置授权，这不影响插件安装本身。
-3. 实际调用一次 `git_scan`，Windows 上 npm 启动不再出现 `EINVAL` 或“配置失败”，即可正常使用原有的提交、推送和发布工具。
+3. 实际调用一次 `git_api` 的 `npm-check`：Windows 上不应再出现 npm 启动的 `EINVAL`。如果此时返回的是未登录而不是启动失败，说明修复已生效，只差在该机器上配置凭据。
 
 > 仓库是公开的，所以其他机器/匿名智能体拉代码不需要你的 GitHub token；但 GitHub/npm 凭据不会、也不应该提交进仓库。`audit-sluice` 仍是可选依赖，装不上时只会缺少审计增强，不影响 Git 提交/推送和 Windows npm 修复。
 
