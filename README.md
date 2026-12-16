@@ -2,17 +2,30 @@
 
 DSH 的 **git 提交推送插件**：提交、推送、克隆、账号校验、仓库扫描与 npm 发布，一个工具搞定。
 
-> **Windows 维护 fork `3.2.4-local.2`**：基于官方 `3.2.4`（`140a949`），修复了 Windows 上 npm CLI 的启动方式、维护版版本号漂移与 Windows 仓库根路径规范化，并紧急修复 DSH `0.3.0-rc.2` 设置接口不兼容导致的启动崩溃。源码与已构建客户端在 [www1223990/dsh-git-push-local](https://github.com/www1223990/dsh-git-push-local)；本机仍以本地目录链接安装，不会自动跟随官方升级。其他智能体/机器的安装方法、验证与以后切回官方版的步骤见 [LOCAL-FORK.md](./LOCAL-FORK.md)。
+> **Windows 维护 fork `3.2.4-local.3`**：基于官方 `3.2.4`（`140a949`），修复了 Windows 上 npm CLI 的启动方式、维护版版本号漂移与 Windows 仓库根路径规范化，修复 DSH `0.3.0-rc.2` 设置接口不兼容导致的启动崩溃，并新增 DSH 升级前兼容性自检与诊断状态文件。源码与已构建客户端在 [www1223990/dsh-git-push-local](https://github.com/www1223990/dsh-git-push-local)；本机仍以本地目录链接安装，不会自动跟随官方升级。其他智能体/机器的安装方法、验证与以后切回官方版的步骤见 [LOCAL-FORK.md](./LOCAL-FORK.md)。
 
 ## 让其他智能体安装
 
 把仓库地址（推荐固定到发布标签或完整提交）交给有 `plugin_manager` 工具的 DSH 智能体，或粘贴到 DSH 的插件安装入口。若该 profile 已装官方 `dsh-git-push`，先移除它，再调用 `install_bundle`：
 
 ```text
-target: https://github.com/www1223990/dsh-git-push-local.git#v3.2.4-local.2
+target: https://github.com/www1223990/dsh-git-push-local.git#v3.2.4-local.3
 ```
 
-`main` 分支可以跟踪最新提交；发布标签 `v3.2.4-local.2` 与提交哈希都可复现。仓库已包含运行所需的源码、依赖锁文件和 `lib/client.js`，不依赖安装时构建脚本；GitHub/npm 凭据不随仓库分发，新机器仍需配置自己的凭据。详见 [LOCAL-FORK.md](./LOCAL-FORK.md)。
+`main` 分支可以跟踪最新提交；发布标签 `v3.2.4-local.3` 与提交哈希都可复现。仓库已包含运行所需的源码、依赖锁文件和 `lib/client.js`，不依赖安装时构建脚本；GitHub/npm 凭据不随仓库分发，新机器仍需配置自己的凭据。详见 [LOCAL-FORK.md](./LOCAL-FORK.md)。
+
+## DSH 升级前兼容性自检
+
+从 `3.2.4-local.3` 开始，插件在启动时**先探测宿主能力、再做接线**，不再假定新版本 DSH 一定还提供旧方法。建议每次升级 DSH 前，在插件目录先跑一次只读检查：
+
+```bash
+npm run compat:check            # 人读摘要
+npm run compat:check -- --json  # 机器可读 JSON
+```
+
+脚本会用当前 DSH 安装包里的真实 Cordis 环境和同一套宿主模块加载逻辑，逐项检查 `ctx.inject`、`ctx.get`、`dsh-tools#defineTool`、配置 Schema 等启动必需接口，以及事件、自动清理、系统提示注入等可选接口。退出码 `0` 表示可以加载（`ready`，或缺少可选能力但仍可运行的 `degraded`）；退出码 `1` 表示缺少必需接口（`blocked`），这时先不要启用当前版本。
+
+运行中的插件也执行同一套预检，并把结果写到 `<DSH_HOME>/git-push/compat-status.json`（只有接口名、布尔值与脱敏摘要，不含 token）：缺少必需接口时安全停用并打印明确原因；缺少可选接口时跳过相应功能；接线阶段抛错则记录 `failed`，不把异常抛回 Host 启动链路。具体排障与升级步骤见 [LOCAL-FORK.md](./LOCAL-FORK.md)。
 
 提交前可选跑「预处理门禁」：本插件只负责"跑一个命令、按退出码决定放行还是拦截"，
 检查内容由可插拔的 provider 决定（审计由独立包 `audit-sluice` 提供）。

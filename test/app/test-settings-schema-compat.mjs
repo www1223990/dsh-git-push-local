@@ -26,8 +26,12 @@ import Schema from '@deepseek-ai/schemastery';
 import { SettingsForms, redactSecrets } from '@deepseek-ai/dsh-settings';
 import { Config, apply } from '../../lib/index.js';
 import { GIT_PUSH_SETTINGS_NS } from '../../lib/app/constants.js';
+import { setDefineToolOverride } from '../../lib/plugin/index.js';
 
 const silentLog = { info() {}, warn() {}, error() {} };
+// 本文件验证的是 SettingsForms 契约；用恒等夹具替代普通 Node 环境没有的 Host 工具加载器。
+setDefineToolOverride((spec) => spec);
+process.env.DSH_GIT_PUSH_COMPAT_STATUS_FILE = join(tmpdir(), `dshgp-test-compat-settings-${process.pid}.json`);
 
 /** 构造只含现代 SettingsForms 接口的最小宿主；接口被调用就记录，便于断言“绝不触碰”。 */
 function makeModernHost() {

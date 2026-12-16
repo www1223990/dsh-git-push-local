@@ -37,7 +37,7 @@ export function readmeVersion(text = '') {
   const src = String(text || '');
   if (!src) return { found: false, version: '', source: '' };
   // ① 显式「当前」标记：| **1.2.3**（当前） |  或  - **1.2.3**（当前）
-  //    维护 fork 可使用 3.2.4-local.2 这类预发布后缀（完整匹配到后缀，避免只截到 3.2.4）。
+  //    维护 fork 可使用 3.2.4-local.3 这类预发布后缀（完整匹配到后缀，避免只截到 3.2.4）。
   const cur = /\*{0,2}(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)\*{0,2}\s*[（(]\s*当前\s*[）)]/.exec(src);
   if (cur) return { found: true, version: cur[1], source: '（当前）标记行' };
   // ② 版本章节内取最高版本

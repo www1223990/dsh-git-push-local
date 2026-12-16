@@ -5,7 +5,7 @@
  */
 const PACKAGE = 'dsh-git-push';
 const BASE_VERSION = '3.2.4';
-const LOCAL_VERSION = '3.2.4-local.2';
+const LOCAL_VERSION = '3.2.4-local.3';
 
 async function getText(url) {
   const ctrl = new AbortController();

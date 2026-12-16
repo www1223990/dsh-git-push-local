@@ -1,6 +1,6 @@
 {
   "name": "dsh-git-push",
-  "version": "3.2.4-local.2",
+  "version": "3.2.4-local.3",
   "description": "DSH git 自动提交推送插件——统一函数入口架构（规则/审计/git/自身/侧边栏/评分/豁免/上下文/HTTP/测试十大总入口）",
   "type": "module",
   "main": "lib/index.js",
@@ -17,6 +17,7 @@
     "lib",
     "skills",
     "scripts/scan-repos.mjs",
+    "scripts/compat-check.mjs",
     "cli.mjs",
     "cli-tool.mjs",
     "cordis.patch.yml",
@@ -36,7 +37,8 @@
     "check": "node scripts/check.mjs",
     "test:local": "node --test test/git/test-npm-win-cli.mjs",
     "verify:local": "node scripts/verify-local.mjs",
-    "check:upstream": "node scripts/check-upstream.mjs"
+    "check:upstream": "node scripts/check-upstream.mjs",
+    "compat:check": "node scripts/compat-check.mjs"
   },
   "keywords": [
     "dsh",

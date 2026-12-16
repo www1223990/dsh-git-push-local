@@ -17,6 +17,8 @@ import { execSync } from 'node:child_process';
 
 // 单测网络隔离：禁止真实 GitHub API / SSH 探测（否则假 token 的 /user、ls-remote 会等满超时）。
 process.env.DSH_GIT_PUSH_OFFLINE = '1';
+// 兼容状态写入隔离到临时目录，绝不覆盖真实插件配置目录里的自检报告。
+process.env.DSH_GIT_PUSH_COMPAT_STATUS_FILE = join(tmpdir(), `dshgp-test-compat-plugin-${process.pid}.json`);
 
 import { name, GIT_PUSH_SETTINGS_NS, Config, apply, callTool, handleHttp, listTools } from '../../lib/index.js';
 import { PREPROCESS_API_PREFIX } from '../../lib/app/http-handlers.js';
@@ -29,6 +31,11 @@ import { commitMany, commitWithPreprocess } from '../../lib/commit-push.js';
 
 const ROOT = join(import.meta.dirname, '..', '..');
 const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
+
+// 这些接线测试在普通 Node 进程里跑，没有 Host 注入的 @deepseek-ai/dsh-tools。
+// 用一个恒等 defineTool 夹具代替宿主加载器；生产环境的加载失败仍由兼容预检阻断。
+const identityDefineTool = (spec) => spec;
+setDefineToolOverride(identityDefineTool);
 
 /** 造一个「能接住 cordis 注入」的假 ctx（各服务只回最小可用形态）。 */
 function makeCtx(overrides = {}) {
@@ -80,7 +87,7 @@ test('apply：工具注册走 tools.register(defineTool(...))，返回 undefined
     assert.equal(registered.length, defineCalls.length, 'register 数量应与 defineTool 一致');
     assert.equal(registered.length, TOOL_REGISTRY.length, '注册数量应与注册表条目数一致');
   } finally {
-    setDefineToolOverride(null);
+    setDefineToolOverride(identityDefineTool);
   }
 });
 
