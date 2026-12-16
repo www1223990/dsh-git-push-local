@@ -5,27 +5,27 @@
 <!-- dshgp-functions:start -->
 ## 函数列表
 
-### lib/app/apply.js（303 行 · 2 个函数）
+### lib\app\apply.js（276 行 · 2 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
-| `apply` | 44-302 | 259 | `export async function apply(ctx, config = {}) {` |
+| `apply` | 44-275 | 232 | `export async function apply(ctx, config = {}) {` |
 | `envInjectText` | 110-149 | 40 | `const envInjectText = (cwdOverride) => {` |
 
-### lib/app/command-registry.js（381 行 · 8 个函数）
+### lib\app\command-registry.js（408 行 · 8 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
 | `preprocessAvailable` | 12-16 | 5 | `function preprocessAvailable(cfg = {}, hasBuiltinEngine) {` |
 | `resolveEntryParams` | 27-31 | 5 | `export function resolveEntryParams(entry, cfg, hasBuiltinEngine) {` |
-| `applyFlagToken` | 319-335 | 17 | `function applyFlagToken(args, tok, rest, i, byFlag) {` |
-| `validateParamConstraints` | 338-344 | 7 | `function validateParamConstraints(args, params) {` |
-| `parseRegistryArgs` | 346-366 | 21 | `export function parseRegistryArgs(rest = [], params = []) {` |
-| `registryByName` | 369-371 | 3 | `export function registryByName(name) {` |
-| `registryByCli` | 374-376 | 3 | `export function registryByCli(cli) {` |
-| `buildToolsListText` | 379-381 | 3 | `export function buildToolsListText() {` |
+| `applyFlagToken` | 346-362 | 17 | `function applyFlagToken(args, tok, rest, i, byFlag) {` |
+| `validateParamConstraints` | 365-371 | 7 | `function validateParamConstraints(args, params) {` |
+| `parseRegistryArgs` | 373-393 | 21 | `export function parseRegistryArgs(rest = [], params = []) {` |
+| `registryByName` | 396-398 | 3 | `export function registryByName(name) {` |
+| `registryByCli` | 401-403 | 3 | `export function registryByCli(cli) {` |
+| `buildToolsListText` | 406-408 | 3 | `export function buildToolsListText() {` |
 
-### lib/app/handlers/account.js（243 行 · 13 个函数）
+### lib\app\handlers\account.js（243 行 · 13 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -43,31 +43,33 @@
 | `handleAccountCheck` | 224-235 | 12 | `export async function handleAccountCheck(ctx) {` |
 | `handleGenSshKey` | 238-243 | 6 | `export function handleGenSshKey(ctx) {` |
 
-### lib/app/handlers/auth.js（406 行 · 19 个函数）
+### lib\app\handlers\auth.js（569 行 · 21 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
-| `setDeviceFlowUpstreamDeps` | 72-78 | 7 | `export function setDeviceFlowUpstreamDeps(deps = {}) {` |
-| `resetDeviceFlowSession` | 85-90 | 6 | `export function resetDeviceFlowSession() {` |
-| `resolveUpstreamFetch` | 93-96 | 4 | `function resolveUpstreamFetch() {` |
-| `readGithubAuthMeta` | 101-108 | 8 | `function readGithubAuthMeta(env) {` |
-| `resolveClientId` | 115-121 | 7 | `function resolveClientId(ctx) {` |
-| `resolveScope` | 124-131 | 8 | `function resolveScope(ctx) {` |
-| `buildSessionOptions` | 135-141 | 7 | `function buildSessionOptions(clientId, scope) {` |
-| `ensureSession` | 149-156 | 8 | `function ensureSession(clientId, scope) {` |
-| `writeGithubAuthMetadata` | 166-175 | 10 | `function writeGithubAuthMetadata(patch, env) {` |
-| `fetchGithubLogin` | 187-206 | 20 | `async function fetchGithubLogin(accessToken) {` |
-| `commitGrantedAuthorization` | 216-238 | 23 | `async function commitGrantedAuthorization({ grant, ctx, clientId, scope }) {` |
-| `methodGateOf` | 247-249 | 3 | `function methodGateOf(ctx) {` |
-| `idleView` | 252-267 | 16 | `function idleView(reason) {` |
-| `handleAuthDeviceStart` | 273-295 | 23 | `export async function handleAuthDeviceStart(ctx) {` |
-| `handleAuthDevicePoll` | 301-327 | 27 | `export async function handleAuthDevicePoll(ctx) {` |
-| `resolveAuthMode` | 330-333 | 4 | `function resolveAuthMode(tokenConfigured, metaMode) {` |
-| `resolveDisplayLogin` | 336-346 | 11 | `function resolveDisplayLogin(mode, meta, env) {` |
-| `handleAuthStatus` | 353-379 | 27 | `export function handleAuthStatus(ctx) {` |
-| `handleAuthRevoke` | 388-405 | 18 | `export async function handleAuthRevoke(ctx) {` |
+| `setDeviceFlowUpstreamDeps` | 101-107 | 7 | `export function setDeviceFlowUpstreamDeps(deps = {}) {` |
+| `resetDeviceFlowSession` | 114-119 | 6 | `export function resetDeviceFlowSession() {` |
+| `requestViaIp` | 156-191 | 36 | `function requestViaIp(hostIp, targetUrl, init = {}, abortSignal = null) {` |
+| `githubPinnedFetch` | 202-245 | 44 | `async function githubPinnedFetch(url, init = {}) {` |
+| `resolveUpstreamFetch` | 247-250 | 4 | `function resolveUpstreamFetch() {` |
+| `readGithubAuthMeta` | 255-262 | 8 | `function readGithubAuthMeta(env) {` |
+| `resolveClientId` | 270-278 | 9 | `function resolveClientId(ctx) {` |
+| `resolveScope` | 281-288 | 8 | `function resolveScope(ctx) {` |
+| `buildSessionOptions` | 292-298 | 7 | `function buildSessionOptions(clientId, scope) {` |
+| `ensureSession` | 306-313 | 8 | `function ensureSession(clientId, scope) {` |
+| `writeGithubAuthMetadata` | 323-332 | 10 | `function writeGithubAuthMetadata(patch, env) {` |
+| `fetchGithubLogin` | 344-363 | 20 | `async function fetchGithubLogin(accessToken, timeoutMs = GITHUB_PROFILE_TIMEOUT_MS) {` |
+| `commitGrantedAuthorization` | 373-401 | 29 | `async function commitGrantedAuthorization({ grant, ctx, clientId, scope }) {` |
+| `methodGateOf` | 410-412 | 3 | `function methodGateOf(ctx) {` |
+| `idleView` | 415-430 | 16 | `function idleView(reason) {` |
+| `handleAuthDeviceStart` | 436-458 | 23 | `export async function handleAuthDeviceStart(ctx) {` |
+| `handleAuthDevicePoll` | 464-490 | 27 | `export async function handleAuthDevicePoll(ctx) {` |
+| `resolveAuthMode` | 493-496 | 4 | `function resolveAuthMode(tokenConfigured, metaMode) {` |
+| `resolveDisplayLogin` | 499-509 | 11 | `function resolveDisplayLogin(mode, meta, env) {` |
+| `handleAuthStatus` | 516-542 | 27 | `export function handleAuthStatus(ctx) {` |
+| `handleAuthRevoke` | 551-568 | 18 | `export async function handleAuthRevoke(ctx) {` |
 
-### lib/app/handlers/clone.js（177 行 · 7 个函数）
+### lib\app\handlers\clone.js（177 行 · 7 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -79,14 +81,14 @@
 | `handleClonePreview` | 142-160 | 19 | `export async function handleClonePreview(ctx) {` |
 | `handleCloneProgress` | 170-177 | 8 | `export function handleCloneProgress(ctx) {` |
 
-### lib/app/handlers/identity-rewrite.js（95 行 · 2 个函数）
+### lib\app\handlers\identity-rewrite.js（95 行 · 2 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
 | `bool` | 19-21 | 3 | `function bool(v) {` |
 | `callIdentityRewrite` | 28-94 | 67 | `export async function callIdentityRewrite(args = {}, env = {}, cfg = {}) {` |
 
-### lib/app/handlers/meta.js（79 行 · 6 个函数）
+### lib\app\handlers\meta.js（79 行 · 6 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -97,7 +99,7 @@
 | `handleTools` | 70-73 | 4 | `export function handleTools(ctx = {}) {` |
 | `handleToolProbes` | 76-78 | 3 | `export function handleToolProbes() {` |
 
-### lib/app/handlers/npm.js（189 行 · 8 个函数）
+### lib\app\handlers\npm.js（189 行 · 8 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -110,7 +112,7 @@
 | `handleNpmInstallProgress` | 162-167 | 6 | `export function handleNpmInstallProgress(ctx) {` |
 | `handleNpmPublish` | 169-188 | 20 | `export async function handleNpmPublish(ctx) {` |
 
-### lib/app/handlers/preprocess.js（105 行 · 7 个函数）
+### lib\app\handlers\preprocess.js（105 行 · 7 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -122,7 +124,7 @@
 | `handleToggleRule` | 79-86 | 8 | `export async function handleToggleRule(ctx) {` |
 | `handleExemptHint` | 89-104 | 16 | `export async function handleExemptHint(ctx) {` |
 
-### lib/app/handlers/repo-actions.js（145 行 · 5 个函数）
+### lib\app\handlers\repo-actions.js（145 行 · 5 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -132,7 +134,7 @@
 | `handleRepoPush` | 49-93 | 45 | `export async function handleRepoPush(ctx) {` |
 | `handleRepoCommit` | 96-145 | 50 | `export async function handleRepoCommit(ctx) {` |
 
-### lib/app/handlers/repos.js（383 行 · 11 个函数）
+### lib\app\handlers\repos.js（383 行 · 11 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -148,16 +150,16 @@
 | `handleReposLocalRefresh` | 347-356 | 10 | `export async function handleReposLocalRefresh(ctx) {` |
 | `handleReposCloud` | 359-383 | 25 | `export async function handleReposCloud(ctx) {` |
 
-### lib/app/handlers/settings.js（125 行 · 4 个函数）
+### lib\app\handlers\settings.js（138 行 · 4 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
 | `handleSettingsGet` | 13-17 | 5 | `export function handleSettingsGet(ctx) {` |
-| `resolveCfgPatch` | 65-69 | 5 | `function resolveCfgPatch(key, value) {` |
-| `resolveEchoValue` | 75-79 | 5 | `function resolveEchoValue(key, rawValue) {` |
-| `handleSettingsSet` | 82-125 | 44 | `export async function handleSettingsSet(ctx) {` |
+| `resolveCfgPatch` | 75-80 | 6 | `function resolveCfgPatch(key, value) {` |
+| `resolveEchoValue` | 86-90 | 5 | `function resolveEchoValue(key, rawValue) {` |
+| `handleSettingsSet` | 93-138 | 46 | `export async function handleSettingsSet(ctx) {` |
 
-### lib/app/handlers/workspace-paths.js（108 行 · 3 个函数）
+### lib\app\handlers\workspace-paths.js（108 行 · 3 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -165,7 +167,7 @@
 | `handleWorkspacePathsGet` | 31-49 | 19 | `export function handleWorkspacePathsGet() {` |
 | `handleWorkspacePathsSet` | 52-107 | 56 | `export function handleWorkspacePathsSet(ctx) {` |
 
-### lib/app/http-handlers.js（285 行 · 4 个函数）
+### lib\app\http-handlers.js（285 行 · 4 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -174,7 +176,7 @@
 | `buildCtx` | 92-94 | 3 | `function buildCtx(req, method, env, cfg, query, body, path) {` |
 | `handleHttp` | 193-284 | 92 | `export async function handleHttp(req = {}, env = {}, cfg = defaultConfig()) {` |
 
-### lib/app/inject-text.js（185 行 · 4 个函数）
+### lib\app\inject-text.js（185 行 · 4 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -183,7 +185,7 @@
 | `buildAuditApiGuide` | 121-155 | 35 | `export function buildAuditApiGuide(repo = '', opts = {}) {` |
 | `formatAuditBlock` | 157-184 | 28 | `export function formatAuditBlock(r = {}) {` |
 
-### lib/app/ownership.js（47 行 · 3 个函数）
+### lib\app\ownership.js（47 行 · 3 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -191,7 +193,7 @@
 | `privacyRulesEnabled` | 39-41 | 3 | `export function privacyRulesEnabled(ownership) {` |
 | `isPrivacyRule` | 44-46 | 3 | `export function isPrivacyRule(ruleId) {` |
 
-### lib/app/preprocess-client.js（137 行 · 12 个函数）
+### lib\app\preprocess-client.js（146 行 · 13 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -206,9 +208,10 @@
 | `linkCheck` | 115-118 | 4 | `export async function linkCheck(options = {}) {` |
 | `scopeCheck` | 121-124 | 4 | `export async function scopeCheck(options = {}) {` |
 | `exemptAction` | 127-130 | 4 | `export async function exemptAction(options = {}) {` |
-| `groupByKeys` | 133-136 | 4 | `export async function groupByKeys() {` |
+| `auditIgnoreAction` | 136-139 | 4 | `export async function auditIgnoreAction(options = {}) {` |
+| `groupByKeys` | 142-145 | 4 | `export async function groupByKeys() {` |
 
-### lib/app/repo-ownership.js（66 行 · 4 个函数）
+### lib\app\repo-ownership.js（66 行 · 4 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -217,49 +220,48 @@
 | `probeRepoOwnership` | 54-60 | 7 | `export function probeRepoOwnership(repoPath = '') {` |
 | `resetRepoOwnershipCache` | 63-65 | 3 | `export function resetRepoOwnershipCache() {` |
 
-### lib/app/scan-root.js（23 行 · 1 个函数）
+### lib\app\scan-root.js（23 行 · 1 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
 | `getDefaultScanRoot` | 13-23 | 11 | `export function getDefaultScanRoot(env = {}, cfg = {}) {` |
 
-### lib/app/schema.js（234 行 · 4 个函数）
+### lib\app\schema.js（122 行 · 1 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
-| `makeFallbackSchema` | 31-122 | 92 | `function makeFallbackSchema() {` |
-| `fn` | 33-33 | 1 | `const fn = (v) => (v === undefined ? meta.default : v);` |
-| `rebuild` | 52-58 | 7 | `const rebuild = (patch) => {` |
-| `redactConfig` | 214-233 | 20 | `export function redactConfig(cfg = {}) {` |
+| `redactConfig` | 102-121 | 20 | `export function redactConfig(cfg = {}) {` |
 
-### lib/app/settings-bridge.js（358 行 · 16 个函数）
+### lib\app\settings-bridge.js（400 行 · 18 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
 | `applyPreCommitBlock` | 67-81 | 15 | `function applyPreCommitBlock(cfg, patch) {` |
-| `applyGithubAuthBlock` | 95-107 | 13 | `function applyGithubAuthBlock(cfg, patch) {` |
-| `applyTypedKeys` | 115-122 | 8 | `function applyTypedKeys(cfg, patch) {` |
-| `applyClampedNumbers` | 125-133 | 9 | `function applyClampedNumbers(cfg, patch) {` |
-| `applySettingsToCfg` | 135-144 | 10 | `export function applySettingsToCfg(cfg, patch) {` |
-| `setSettingsFileOverride` | 148-150 | 3 | `export function setSettingsFileOverride(path) {` |
-| `settingsFilePath` | 153-156 | 4 | `export function settingsFilePath({ workspaceRoot = '' } = {}) {` |
-| `settingsLogFilePath` | 164-167 | 4 | `export function settingsLogFilePath({ workspaceRoot = '' } = {}) {` |
-| `appendSettingsLog` | 174-198 | 25 | `export function appendSettingsLog(entry, env = {}) {` |
-| `httpRejectLogFilePath` | 206-208 | 3 | `export function httpRejectLogFilePath({ workspaceRoot = '' } = {}) {` |
-| `appendHttpRejectLog` | 218-249 | 32 | `export function appendHttpRejectLog(entry = {}, env = {}) {` |
-| `readSettings` | 256-258 | 3 | `export function readSettings(env = {}) {` |
-| `writeSettingsKey` | 267-276 | 10 | `export async function writeSettingsKey(key, jsonValue, env = {}) {` |
-| `isPlausibleOAuthClientId` | 290-292 | 3 | `export function isPlausibleOAuthClientId(value) {` |
-| `writeGithubAuthClientId` | 311-334 | 24 | `export async function writeGithubAuthClientId(rawClientId, env = {}) {` |
-| `writePreCommitEnabled` | 346-358 | 13 | `export async function writePreCommitEnabled(enabled, env = {}) {` |
+| `applyGithubAuthBlock` | 95-109 | 15 | `function applyGithubAuthBlock(cfg, patch) {` |
+| `applyTypedKeys` | 117-124 | 8 | `function applyTypedKeys(cfg, patch) {` |
+| `applyClampedNumbers` | 127-135 | 9 | `function applyClampedNumbers(cfg, patch) {` |
+| `applySettingsToCfg` | 137-146 | 10 | `export function applySettingsToCfg(cfg, patch) {` |
+| `setSettingsFileOverride` | 150-152 | 3 | `export function setSettingsFileOverride(path) {` |
+| `settingsFilePath` | 155-158 | 4 | `export function settingsFilePath({ workspaceRoot = '' } = {}) {` |
+| `settingsLogFilePath` | 166-169 | 4 | `export function settingsLogFilePath({ workspaceRoot = '' } = {}) {` |
+| `appendSettingsLog` | 176-200 | 25 | `export function appendSettingsLog(entry, env = {}) {` |
+| `httpRejectLogFilePath` | 208-210 | 3 | `export function httpRejectLogFilePath({ workspaceRoot = '' } = {}) {` |
+| `appendHttpRejectLog` | 220-251 | 32 | `export function appendHttpRejectLog(entry = {}, env = {}) {` |
+| `readSettings` | 258-260 | 3 | `export function readSettings(env = {}) {` |
+| `writeSettingsKey` | 269-278 | 10 | `export async function writeSettingsKey(key, jsonValue, env = {}) {` |
+| `isPlausibleOAuthClientId` | 292-294 | 3 | `export function isPlausibleOAuthClientId(value) {` |
+| `isPlausibleScopeList` | 314-318 | 5 | `function isPlausibleScopeList(rawScope) {` |
+| `writeGithubAuthScope` | 328-351 | 24 | `export async function writeGithubAuthScope(rawScope, env = {}) {` |
+| `writeGithubAuthClientId` | 353-376 | 24 | `export async function writeGithubAuthClientId(rawClientId, env = {}) {` |
+| `writePreCommitEnabled` | 388-400 | 13 | `export async function writePreCommitEnabled(enabled, env = {}) {` |
 
-### lib/app/severity.js（15 行 · 1 个函数）
+### lib\app\severity.js（15 行 · 1 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
 | `isBlockerSeverity` | 11-14 | 4 | `export function isBlockerSeverity(finding) {` |
 
-### lib/app/slash-commands.js（237 行 · 11 个函数）
+### lib\app\slash-commands.js（237 行 · 11 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -275,7 +277,7 @@
 | `runGitClonePreviewCommand` | 183-194 | 12 | `export async function runGitClonePreviewCommand({ rawInput = '', env = {}, cfg = {}, log = null } = {}) {` |
 | `registerSlashCommands` | 212-236 | 25 | `export function registerSlashCommands(ctx, { env = {}, cfg = {}, log = null } = {}) {` |
 
-### lib/app/slot-stats.js（36 行 · 3 个函数）
+### lib\app\slot-stats.js（36 行 · 3 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -283,42 +285,42 @@
 | `getLastSlotHitStats` | 28-30 | 3 | `export function getLastSlotHitStats() {` |
 | `getLastSlotHitMeta` | 33-35 | 3 | `export function getLastSlotHitMeta() {` |
 
-### lib/app/tool-call.js（847 行 · 23 个函数）
+### lib\app\tool-call.js（906 行 · 23 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
-| `pushWithPostSteps` | 62-130 | 69 | `async function pushWithPostSteps(args, env, cfg) {` |
-| `pushJobOutcome` | 151-183 | 33 | `export function pushJobOutcome(r = {}) {` |
-| `short` | 153-153 | 1 | `const short = (sha) => String(sha \|\| '').slice(0, 8);` |
-| `cloneJobOutcome` | 191-196 | 6 | `export function cloneJobOutcome(r = {}) {` |
-| `buildCommitPushJobSpec` | 199-216 | 18 | `function buildCommitPushJobSpec(repo, doPush) {` |
-| `done` | 204-212 | 9 | `const done = (async () => {` |
-| `startHostJob` | 229-236 | 8 | `function startHostJob(jobs, spec, owner) {` |
-| `callCloneJob` | 250-282 | 33 | `async function callCloneJob(args, jobs, exec, log, env = {}, cfg = {}) {` |
-| `callNpmPublishJob` | 290-373 | 84 | `async function callNpmPublishJob(args = {}, jobs, exec, log, env = {}, cfg = {}) {` |
-| `outcome` | 324-348 | 25 | `const outcome = (r) => {` |
-| `done` | 357-359 | 3 | `const done = (async () => {` |
-| `buildCloneJobSpec` | 376-393 | 18 | `function buildCloneJobSpec(target, dest, doClone) {` |
-| `done` | 381-389 | 9 | `const done = (async () => {` |
-| `callCommitPush` | 400-456 | 57 | `async function callCommitPush(args, env, cfg, log, jobs, exec) {` |
-| `buildAuditOpts` | 467-480 | 14 | `function buildAuditOpts(args, cfg, scope) {` |
-| `runHistoryAuditTool` | 486-514 | 29 | `async function runHistoryAuditTool(args, env, cfg, jobs, exec, weights) {` |
-| `doHistory` | 491-497 | 7 | `const doHistory = async () => {` |
-| `callCodeAudit` | 516-528 | 13 | `async function callCodeAudit(args, env, cfg, log, jobs, exec) {` |
-| `runStandardAuditTool` | 531-548 | 18 | `async function runStandardAuditTool(args, env, cfg, log, weights) {` |
-| `callTool` | 550-847 | 298 | `export async function callTool(toolName, args = {}, env = {}, cfg = defaultConfig(), log = null, jobs = null, exec = null, fsCtx = null) {` |
-| `withAuditPackage` | 812-818 | 7 | `async function withAuditPackage(call) {` |
-| `shellSplit` | 821-839 | 19 | `function shellSplit(input) {` |
-| `readTextSafe` | 842-846 | 5 | `function readTextSafe(path = '') {` |
+| `pushWithPostSteps` | 63-131 | 69 | `async function pushWithPostSteps(args, env, cfg) {` |
+| `pushJobOutcome` | 152-184 | 33 | `export function pushJobOutcome(r = {}) {` |
+| `short` | 154-154 | 1 | `const short = (sha) => String(sha \|\| '').slice(0, 8);` |
+| `cloneJobOutcome` | 192-197 | 6 | `export function cloneJobOutcome(r = {}) {` |
+| `buildCommitPushJobSpec` | 200-217 | 18 | `function buildCommitPushJobSpec(repo, doPush) {` |
+| `done` | 205-213 | 9 | `const done = (async () => {` |
+| `startHostJob` | 230-237 | 8 | `function startHostJob(jobs, spec, owner) {` |
+| `callCloneJob` | 251-283 | 33 | `async function callCloneJob(args, jobs, exec, log, env = {}, cfg = {}) {` |
+| `callNpmPublishJob` | 291-374 | 84 | `async function callNpmPublishJob(args = {}, jobs, exec, log, env = {}, cfg = {}) {` |
+| `outcome` | 325-349 | 25 | `const outcome = (r) => {` |
+| `done` | 358-360 | 3 | `const done = (async () => {` |
+| `buildCloneJobSpec` | 377-394 | 18 | `function buildCloneJobSpec(target, dest, doClone) {` |
+| `done` | 382-390 | 9 | `const done = (async () => {` |
+| `callCommitPush` | 401-457 | 57 | `async function callCommitPush(args, env, cfg, log, jobs, exec) {` |
+| `buildAuditOpts` | 468-481 | 14 | `function buildAuditOpts(args, cfg, scope) {` |
+| `runHistoryAuditTool` | 487-515 | 29 | `async function runHistoryAuditTool(args, env, cfg, jobs, exec, weights) {` |
+| `doHistory` | 492-498 | 7 | `const doHistory = async () => {` |
+| `callCodeAudit` | 517-529 | 13 | `async function callCodeAudit(args, env, cfg, log, jobs, exec) {` |
+| `runStandardAuditTool` | 532-549 | 18 | `async function runStandardAuditTool(args, env, cfg, log, weights) {` |
+| `callTool` | 551-906 | 356 | `export async function callTool(toolName, args = {}, env = {}, cfg = defaultConfig(), log = null, jobs = null, exec = null, fsCtx = null) {` |
+| `withAuditPackage` | 871-877 | 7 | `async function withAuditPackage(call) {` |
+| `shellSplit` | 880-898 | 19 | `function shellSplit(input) {` |
+| `readTextSafe` | 901-905 | 5 | `function readTextSafe(path = '') {` |
 
-### lib/app/tools.js（41 行 · 2 个函数）
+### lib\app\tools.js（41 行 · 2 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
 | `paramsToParameters` | 16-30 | 15 | `function paramsToParameters(params = [], cfg) {` |
 | `listTools` | 33-41 | 9 | `export function listTools(cfg, hasBuiltinEngine) {` |
 
-### lib/cli/commands-account.mjs（198 行 · 9 个函数）
+### lib\cli\commands-account.mjs（198 行 · 9 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -332,14 +334,14 @@
 | `cmdGenSshKey` | 175-186 | 12 | `export async function cmdGenSshKey(flags) {` |
 | `resolveRepoOwnerName` | 189-197 | 9 | `async function resolveRepoOwnerName(repoPath) {` |
 
-### lib/cli/commands-preprocess.mjs（75 行 · 2 个函数）
+### lib\cli\commands-preprocess.mjs（75 行 · 2 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
 | `describePreprocessCapabilities` | 19-35 | 17 | `export async function describePreprocessCapabilities() {` |
 | `cmdPreprocess` | 42-74 | 33 | `export async function cmdPreprocess(positional = []) {` |
 
-### lib/cli/commands-tool.mjs（95 行 · 5 个函数）
+### lib\cli\commands-tool.mjs（95 行 · 5 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -349,7 +351,7 @@
 | `checkEntries` | 44-72 | 29 | `export function checkEntries() {` |
 | `cmdSelfCheck` | 75-94 | 20 | `export function cmdSelfCheck() {` |
 
-### lib/cli/commands-vcs.mjs（212 行 · 10 个函数）
+### lib\cli\commands-vcs.mjs（212 行 · 10 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -364,7 +366,7 @@
 | `printCloneResult` | 189-201 | 13 | `function printCloneResult(r, flags, target, dest) {` |
 | `cmdClone` | 204-211 | 8 | `export async function cmdClone(flags, positional) {` |
 
-### lib/cli/shared.mjs（483 行 · 20 个函数）
+### lib\cli\shared.mjs（483 行 · 20 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -389,7 +391,7 @@
 | `readEntrySource` | 467-469 | 3 | `export function readEntrySource(relPath) {` |
 | `parseEntrySourceMeta` | 476-482 | 7 | `export function parseEntrySourceMeta(sourceText = '') {` |
 
-### lib/client-parts/git/account.js（443 行 · 13 个函数）
+### lib\client-parts\git\account.js（443 行 · 13 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -407,15 +409,15 @@
 | `dshgp_AccountCard` | 348-426 | 79 | `function dshgp_AccountCard(props) {` |
 | `dshgp_AccountTab` | 429-442 | 14 | `function dshgp_AccountTab(props) {` |
 
-### lib/client-parts/git/apply.js（79 行 · 3 个函数）
+### lib\client-parts\git\apply.js（74 行 · 3 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
-| `apply` | 2-72 | 71 | `function apply(ctx) {` |
-| `useCardState` | 46-49 | 4 | `const useCardState = (selector) => {` |
-| `SectionPage` | 52-59 | 8 | `function SectionPage() {` |
+| `apply` | 2-67 | 66 | `function apply(ctx) {` |
+| `useCardState` | 41-44 | 4 | `const useCardState = (selector) => {` |
+| `SectionPage` | 47-54 | 8 | `function SectionPage() {` |
 
-### lib/client-parts/git/browser.js（107 行 · 7 个函数）
+### lib\client-parts\git\browser.js（107 行 · 7 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -427,15 +429,15 @@
 | `dshgp_browseClose` | 87-93 | 7 | `function dshgp_browseClose() {` |
 | `dshgp_browseAttach` | 94-104 | 11 | `function dshgp_browseAttach(inputEl) {` |
 
-### lib/client-parts/git/controller.js（1341 行 · 3 个函数）
+### lib\client-parts\git\controller.js（1349 行 · 3 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
 | `tick` | 522-540 | 19 | `const tick = async () => {` |
-| `renderResult` | 1265-1278 | 14 | `const renderResult = (res) => {` |
-| `poll` | 1281-1306 | 26 | `const poll = async () => {` |
+| `renderResult` | 1273-1286 | 14 | `const renderResult = (res) => {` |
+| `poll` | 1289-1314 | 26 | `const poll = async () => {` |
 
-### lib/client-parts/git/npm.js（404 行 · 7 个函数）
+### lib\client-parts\git\npm.js（404 行 · 7 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -447,7 +449,7 @@
 | `dshgp_NpmCredFields` | 353-402 | 50 | `function dshgp_NpmCredFields() {` |
 | `save` | 365-381 | 17 | `const save = async () => {` |
 
-### lib/client-parts/git/page.js（99 行 · 3 个函数）
+### lib\client-parts\git\page.js（99 行 · 3 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -455,7 +457,7 @@
 | `dshgp_LoadingSkeleton` | 38-52 | 15 | `function dshgp_LoadingSkeleton() {` |
 | `dshgp_GitPushPage` | 54-97 | 44 | `function dshgp_GitPushPage(props) {` |
 
-### lib/client-parts/git/repo.js（382 行 · 10 个函数）
+### lib\client-parts\git\repo.js（382 行 · 10 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -470,7 +472,7 @@
 | `dshgp_ClonePreview` | 337-380 | 44 | `function dshgp_ClonePreview(props) {` |
 | `mb` | 339-339 | 1 | `const mb = (n) => (n / 1024 / 1024).toFixed(1);` |
 
-### lib/client-parts/git/settings.js（159 行 · 3 个函数）
+### lib\client-parts\git\settings.js（159 行 · 3 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -478,7 +480,7 @@
 | `dshgp_PushDefaultsBlock` | 72-144 | 73 | `function dshgp_PushDefaultsBlock(props) {` |
 | `dshgp_SettingsTab` | 146-157 | 12 | `function dshgp_SettingsTab(props) {` |
 
-### lib/client-parts/git/state.js（238 行 · 14 个函数）
+### lib\client-parts\git\state.js（238 行 · 14 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -497,94 +499,94 @@
 | `dshgp_uiAnyLoading` | 182-185 | 4 | `function dshgp_uiAnyLoading(ctx) {` |
 | `dshgp_createUiState` | 200-237 | 38 | `function dshgp_createUiState(options) {` |
 
-### lib/client-parts/git/utils.js（63 行 · 7 个函数）
+### lib\client-parts\git\utils.js（70 行 · 7 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
 | `dshgp_ensureCss` | 2-10 | 9 | `function dshgp_ensureCss() {` |
-| `dshgp_getJson` | 13-16 | 4 | `async function dshgp_getJson(url) {` |
-| `dshgp_postJson` | 18-27 | 10 | `async function dshgp_postJson(url, payload, timeoutMs) {` |
-| `dshgp_tokenConfigured` | 35-39 | 5 | `function dshgp_tokenConfigured(value) {` |
-| `dshgp_localGet` | 46-48 | 3 | `function dshgp_localGet(key) {` |
-| `dshgp_localSet` | 51-53 | 3 | `function dshgp_localSet(key, value) {` |
-| `dshgp_copyText` | 56-61 | 6 | `function dshgp_copyText(text) {` |
+| `dshgp_getJson` | 19-23 | 5 | `async function dshgp_getJson(url, timeoutMs) {` |
+| `dshgp_postJson` | 25-34 | 10 | `async function dshgp_postJson(url, payload, timeoutMs) {` |
+| `dshgp_tokenConfigured` | 42-46 | 5 | `function dshgp_tokenConfigured(value) {` |
+| `dshgp_localGet` | 53-55 | 3 | `function dshgp_localGet(key) {` |
+| `dshgp_localSet` | 58-60 | 3 | `function dshgp_localSet(key, value) {` |
+| `dshgp_copyText` | 63-68 | 6 | `function dshgp_copyText(text) {` |
 
-### lib/client.js（3843 行 · 70 个函数）
+### lib\client.js（3861 行 · 70 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
-| `dshgp_ensureCss` | 286-294 | 9 | `function dshgp_ensureCss() {` |
-| `dshgp_getJson` | 297-300 | 4 | `async function dshgp_getJson(url) {` |
-| `dshgp_postJson` | 302-311 | 10 | `async function dshgp_postJson(url, payload, timeoutMs) {` |
-| `dshgp_tokenConfigured` | 319-323 | 5 | `function dshgp_tokenConfigured(value) {` |
-| `dshgp_localGet` | 330-332 | 3 | `function dshgp_localGet(key) {` |
-| `dshgp_localSet` | 335-337 | 3 | `function dshgp_localSet(key, value) {` |
-| `dshgp_copyText` | 340-345 | 6 | `function dshgp_copyText(text) {` |
-| `dshgp_uiCtx` | 368-375 | 8 | `function dshgp_uiCtx(onChange) {` |
-| `dshgp_uiEnsure` | 378-382 | 5 | `function dshgp_uiEnsure(ctx, name) {` |
-| `dshgp_uiEmit` | 385-387 | 3 | `function dshgp_uiEmit(ctx) {` |
-| `dshgp_uiStatusOf` | 396-402 | 7 | `function dshgp_uiStatusOf(ctx, name) {` |
-| `dshgp_uiRenderOne` | 405-409 | 5 | `function dshgp_uiRenderOne(ctx, name, payload) {` |
-| `dshgp_uiApplyAll` | 415-425 | 11 | `function dshgp_uiApplyAll(ctx, names) {` |
-| `dshgp_uiReadOnce` | 428-435 | 8 | `function dshgp_uiReadOnce(resource, arg) {` |
-| `dshgp_uiLoadOne` | 441-471 | 31 | `async function dshgp_uiLoadOne(ctx, name, arg, attempt) {` |
-| `dshgp_uiReload` | 474-480 | 7 | `function dshgp_uiReload(ctx, name, arg) {` |
-| `dshgp_uiLoadAll` | 486-500 | 15 | `async function dshgp_uiLoadAll(ctx, opts) {` |
-| `dshgp_uiEnsureFresh` | 506-516 | 11 | `function dshgp_uiEnsureFresh(ctx, names) {` |
-| `dshgp_uiAllReady` | 519-525 | 7 | `function dshgp_uiAllReady(ctx, names) {` |
-| `dshgp_uiAnyLoading` | 528-531 | 4 | `function dshgp_uiAnyLoading(ctx) {` |
-| `dshgp_createUiState` | 546-583 | 38 | `function dshgp_createUiState(options) {` |
-| `dshgp_AcctHead` | 598-612 | 15 | `function dshgp_AcctHead(props) {` |
-| `dshgp_normalizeAuthView` | 658-683 | 26 | `function dshgp_normalizeAuthView(view) {` |
-| `dshgp_formatAuthCountdown` | 692-699 | 8 | `function dshgp_formatAuthCountdown(remainingMs) {` |
-| `dshgp_formatAuthTime` | 702-708 | 7 | `function dshgp_formatAuthTime(iso) {` |
-| `dshgp_describeAuthError` | 719-729 | 11 | `function dshgp_describeAuthError(error) {` |
-| `dshgp_authHeadline` | 738-749 | 12 | `function dshgp_authHeadline(view, phase) {` |
-| `dshgp_AuthSourceBadge` | 758-803 | 46 | `function dshgp_AuthSourceBadge(props) {` |
-| `dshgp_DeviceAuthSteps` | 812-882 | 71 | `function dshgp_DeviceAuthSteps(props) {` |
-| `tick` | 824-824 | 1 | `const tick = () => setRemainingMs(expiresAtEpochMs - Date.now());` |
-| `onCopyCode` | 837-844 | 8 | `const onCopyCode = () => {` |
-| `dshgp_DeviceAuthPanel` | 891-940 | 50 | `function dshgp_DeviceAuthPanel(props) {` |
-| `dshgp_AccountCard` | 943-1021 | 79 | `function dshgp_AccountCard(props) {` |
-| `dshgp_AccountTab` | 1024-1037 | 14 | `function dshgp_AccountTab(props) {` |
-| `dshgp_browseEnsureDom` | 1046-1074 | 29 | `function dshgp_browseEnsureDom() {` |
-| `dshgp_browseGuess` | 1075-1077 | 3 | `function dshgp_browseGuess() {` |
-| `dshgp_browseRemember` | 1078-1080 | 3 | `function dshgp_browseRemember(p) {` |
-| `dshgp_browseLoad` | 1081-1114 | 34 | `async function dshgp_browseLoad(p) {` |
-| `dshgp_browseOpen` | 1115-1123 | 9 | `function dshgp_browseOpen(input, onPick) {` |
-| `dshgp_browseClose` | 1124-1130 | 7 | `function dshgp_browseClose() {` |
-| `dshgp_browseAttach` | 1131-1141 | 11 | `function dshgp_browseAttach(inputEl) {` |
-| `dshgp_RepoManagerCard` | 1145-1178 | 34 | `function dshgp_RepoManagerCard(props) {` |
-| `dshgp_RepoLocalRow` | 1181-1259 | 79 | `function dshgp_RepoLocalRow(props) {` |
-| `dshgp_RepoLocalPane` | 1262-1306 | 45 | `function dshgp_RepoLocalPane(props) {` |
-| `dshgp_RepoCloudRow` | 1309-1356 | 48 | `function dshgp_RepoCloudRow(props) {` |
-| `dshgp_VisConfirmDialog` | 1362-1390 | 29 | `function dshgp_VisConfirmDialog(props) {` |
-| `dshgp_RepoCloudPane` | 1393-1444 | 52 | `function dshgp_RepoCloudPane(props) {` |
-| `dshgp_CloneProgress` | 1455-1472 | 18 | `function dshgp_CloneProgress(props) {` |
-| `mb` | 1457-1457 | 1 | `const mb = (n) => (n / 1024 / 1024).toFixed(1);` |
-| `dshgp_ClonePreview` | 1480-1523 | 44 | `function dshgp_ClonePreview(props) {` |
-| `mb` | 1482-1482 | 1 | `const mb = (n) => (n / 1024 / 1024).toFixed(1);` |
-| `dshgp_NpmAccountCard` | 1534-1595 | 62 | `function dshgp_NpmAccountCard(props) {` |
-| `dshgp_NpmInstallForm` | 1598-1661 | 64 | `function dshgp_NpmInstallForm(props) {` |
-| `dshgp_NpmPanel` | 1664-1825 | 162 | `function dshgp_NpmPanel(props) {` |
-| `doInstall` | 1691-1707 | 17 | `const doInstall = async () => {` |
-| `dshgp_AccountSwitcher` | 1831-1874 | 44 | `function dshgp_AccountSwitcher(props) {` |
-| `dshgp_NpmCredFields` | 1877-1926 | 50 | `function dshgp_NpmCredFields() {` |
-| `save` | 1889-1905 | 17 | `const save = async () => {` |
-| `dshgp_CredentialBlock` | 1929-1996 | 68 | `function dshgp_CredentialBlock(props) {` |
-| `dshgp_PushDefaultsBlock` | 1999-2071 | 73 | `function dshgp_PushDefaultsBlock(props) {` |
-| `dshgp_SettingsTab` | 2073-2084 | 12 | `function dshgp_SettingsTab(props) {` |
-| `dshgp_ResourceNotice` | 2096-2114 | 19 | `function dshgp_ResourceNotice(props) {` |
-| `dshgp_LoadingSkeleton` | 2123-2137 | 15 | `function dshgp_LoadingSkeleton() {` |
-| `dshgp_GitPushPage` | 2139-2182 | 44 | `function dshgp_GitPushPage(props) {` |
-| `tick` | 2705-2723 | 19 | `const tick = async () => {` |
-| `renderResult` | 3448-3461 | 14 | `const renderResult = (res) => {` |
-| `poll` | 3464-3489 | 26 | `const poll = async () => {` |
-| `apply` | 3766-3836 | 71 | `function apply(ctx) {` |
-| `useCardState` | 3810-3813 | 4 | `const useCardState = (selector) => {` |
-| `SectionPage` | 3816-3823 | 8 | `function SectionPage() {` |
+| `dshgp_ensureCss` | 294-302 | 9 | `function dshgp_ensureCss() {` |
+| `dshgp_getJson` | 311-315 | 5 | `async function dshgp_getJson(url, timeoutMs) {` |
+| `dshgp_postJson` | 317-326 | 10 | `async function dshgp_postJson(url, payload, timeoutMs) {` |
+| `dshgp_tokenConfigured` | 334-338 | 5 | `function dshgp_tokenConfigured(value) {` |
+| `dshgp_localGet` | 345-347 | 3 | `function dshgp_localGet(key) {` |
+| `dshgp_localSet` | 350-352 | 3 | `function dshgp_localSet(key, value) {` |
+| `dshgp_copyText` | 355-360 | 6 | `function dshgp_copyText(text) {` |
+| `dshgp_uiCtx` | 383-390 | 8 | `function dshgp_uiCtx(onChange) {` |
+| `dshgp_uiEnsure` | 393-397 | 5 | `function dshgp_uiEnsure(ctx, name) {` |
+| `dshgp_uiEmit` | 400-402 | 3 | `function dshgp_uiEmit(ctx) {` |
+| `dshgp_uiStatusOf` | 411-417 | 7 | `function dshgp_uiStatusOf(ctx, name) {` |
+| `dshgp_uiRenderOne` | 420-424 | 5 | `function dshgp_uiRenderOne(ctx, name, payload) {` |
+| `dshgp_uiApplyAll` | 430-440 | 11 | `function dshgp_uiApplyAll(ctx, names) {` |
+| `dshgp_uiReadOnce` | 443-450 | 8 | `function dshgp_uiReadOnce(resource, arg) {` |
+| `dshgp_uiLoadOne` | 456-486 | 31 | `async function dshgp_uiLoadOne(ctx, name, arg, attempt) {` |
+| `dshgp_uiReload` | 489-495 | 7 | `function dshgp_uiReload(ctx, name, arg) {` |
+| `dshgp_uiLoadAll` | 501-515 | 15 | `async function dshgp_uiLoadAll(ctx, opts) {` |
+| `dshgp_uiEnsureFresh` | 521-531 | 11 | `function dshgp_uiEnsureFresh(ctx, names) {` |
+| `dshgp_uiAllReady` | 534-540 | 7 | `function dshgp_uiAllReady(ctx, names) {` |
+| `dshgp_uiAnyLoading` | 543-546 | 4 | `function dshgp_uiAnyLoading(ctx) {` |
+| `dshgp_createUiState` | 561-598 | 38 | `function dshgp_createUiState(options) {` |
+| `dshgp_AcctHead` | 613-627 | 15 | `function dshgp_AcctHead(props) {` |
+| `dshgp_normalizeAuthView` | 673-698 | 26 | `function dshgp_normalizeAuthView(view) {` |
+| `dshgp_formatAuthCountdown` | 707-714 | 8 | `function dshgp_formatAuthCountdown(remainingMs) {` |
+| `dshgp_formatAuthTime` | 717-723 | 7 | `function dshgp_formatAuthTime(iso) {` |
+| `dshgp_describeAuthError` | 734-744 | 11 | `function dshgp_describeAuthError(error) {` |
+| `dshgp_authHeadline` | 753-764 | 12 | `function dshgp_authHeadline(view, phase) {` |
+| `dshgp_AuthSourceBadge` | 773-818 | 46 | `function dshgp_AuthSourceBadge(props) {` |
+| `dshgp_DeviceAuthSteps` | 827-897 | 71 | `function dshgp_DeviceAuthSteps(props) {` |
+| `tick` | 839-839 | 1 | `const tick = () => setRemainingMs(expiresAtEpochMs - Date.now());` |
+| `onCopyCode` | 852-859 | 8 | `const onCopyCode = () => {` |
+| `dshgp_DeviceAuthPanel` | 906-955 | 50 | `function dshgp_DeviceAuthPanel(props) {` |
+| `dshgp_AccountCard` | 958-1036 | 79 | `function dshgp_AccountCard(props) {` |
+| `dshgp_AccountTab` | 1039-1052 | 14 | `function dshgp_AccountTab(props) {` |
+| `dshgp_browseEnsureDom` | 1061-1089 | 29 | `function dshgp_browseEnsureDom() {` |
+| `dshgp_browseGuess` | 1090-1092 | 3 | `function dshgp_browseGuess() {` |
+| `dshgp_browseRemember` | 1093-1095 | 3 | `function dshgp_browseRemember(p) {` |
+| `dshgp_browseLoad` | 1096-1129 | 34 | `async function dshgp_browseLoad(p) {` |
+| `dshgp_browseOpen` | 1130-1138 | 9 | `function dshgp_browseOpen(input, onPick) {` |
+| `dshgp_browseClose` | 1139-1145 | 7 | `function dshgp_browseClose() {` |
+| `dshgp_browseAttach` | 1146-1156 | 11 | `function dshgp_browseAttach(inputEl) {` |
+| `dshgp_RepoManagerCard` | 1160-1193 | 34 | `function dshgp_RepoManagerCard(props) {` |
+| `dshgp_RepoLocalRow` | 1196-1274 | 79 | `function dshgp_RepoLocalRow(props) {` |
+| `dshgp_RepoLocalPane` | 1277-1321 | 45 | `function dshgp_RepoLocalPane(props) {` |
+| `dshgp_RepoCloudRow` | 1324-1371 | 48 | `function dshgp_RepoCloudRow(props) {` |
+| `dshgp_VisConfirmDialog` | 1377-1405 | 29 | `function dshgp_VisConfirmDialog(props) {` |
+| `dshgp_RepoCloudPane` | 1408-1459 | 52 | `function dshgp_RepoCloudPane(props) {` |
+| `dshgp_CloneProgress` | 1470-1487 | 18 | `function dshgp_CloneProgress(props) {` |
+| `mb` | 1472-1472 | 1 | `const mb = (n) => (n / 1024 / 1024).toFixed(1);` |
+| `dshgp_ClonePreview` | 1495-1538 | 44 | `function dshgp_ClonePreview(props) {` |
+| `mb` | 1497-1497 | 1 | `const mb = (n) => (n / 1024 / 1024).toFixed(1);` |
+| `dshgp_NpmAccountCard` | 1549-1610 | 62 | `function dshgp_NpmAccountCard(props) {` |
+| `dshgp_NpmInstallForm` | 1613-1676 | 64 | `function dshgp_NpmInstallForm(props) {` |
+| `dshgp_NpmPanel` | 1679-1840 | 162 | `function dshgp_NpmPanel(props) {` |
+| `doInstall` | 1706-1722 | 17 | `const doInstall = async () => {` |
+| `dshgp_AccountSwitcher` | 1846-1889 | 44 | `function dshgp_AccountSwitcher(props) {` |
+| `dshgp_NpmCredFields` | 1892-1941 | 50 | `function dshgp_NpmCredFields() {` |
+| `save` | 1904-1920 | 17 | `const save = async () => {` |
+| `dshgp_CredentialBlock` | 1944-2011 | 68 | `function dshgp_CredentialBlock(props) {` |
+| `dshgp_PushDefaultsBlock` | 2014-2086 | 73 | `function dshgp_PushDefaultsBlock(props) {` |
+| `dshgp_SettingsTab` | 2088-2099 | 12 | `function dshgp_SettingsTab(props) {` |
+| `dshgp_ResourceNotice` | 2111-2129 | 19 | `function dshgp_ResourceNotice(props) {` |
+| `dshgp_LoadingSkeleton` | 2138-2152 | 15 | `function dshgp_LoadingSkeleton() {` |
+| `dshgp_GitPushPage` | 2154-2197 | 44 | `function dshgp_GitPushPage(props) {` |
+| `tick` | 2720-2738 | 19 | `const tick = async () => {` |
+| `renderResult` | 3471-3484 | 14 | `const renderResult = (res) => {` |
+| `poll` | 3487-3512 | 26 | `const poll = async () => {` |
+| `apply` | 3789-3854 | 66 | `function apply(ctx) {` |
+| `useCardState` | 3828-3831 | 4 | `const useCardState = (selector) => {` |
+| `SectionPage` | 3834-3841 | 8 | `function SectionPage() {` |
 
-### lib/client/index.js（157 行 · 5 个函数）
+### lib\client\index.js（157 行 · 5 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -594,7 +596,7 @@
 | `collectExternalRefs` | 131-136 | 6 | `export function collectExternalRefs(css = '') {` |
 | `clientModuleInfo` | 146-157 | 12 | `export function clientModuleInfo() {` |
 
-### lib/commit-push.js（315 行 · 4 个函数）
+### lib\commit-push.js（315 行 · 4 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -603,7 +605,7 @@
 | `commitWithPreprocess` | 264-301 | 38 | `export async function commitWithPreprocess({` |
 | `commitMany` | 309-315 | 7 | `export async function commitMany({ repos = [], message = '', push = true, dryRun = false, customIgnorePatterns = '' } = {}) {` |
 
-### lib/commit-push/pre-commit-engine.js（1091 行 · 34 个函数）
+### lib\commit-push\pre-commit-engine.js（1091 行 · 34 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -642,7 +644,7 @@
 | `substitutePlaceholders` | 1050-1053 | 4 | `export function substitutePlaceholders(value, ctx = {}) {` |
 | `withCommandStage` | 1068-1090 | 23 | `function withCommandStage(cfg, stage, ctx, timeoutMs) {` |
 
-### lib/context/index.js（366 行 · 10 个函数）
+### lib\context\index.js（366 行 · 10 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -657,7 +659,7 @@
 | `norm` | 319-324 | 6 | `const norm = (p) => {` |
 | `parseEnvInjection` | 337-366 | 30 | `export function parseEnvInjection(text = '') {` |
 
-### lib/core/atomic-json.js（99 行 · 5 个函数）
+### lib\core\atomic-json.js（99 行 · 5 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -667,7 +669,7 @@
 | `updateJsonAtomic` | 72-76 | 5 | `export function updateJsonAtomic(file, updater, { mode = 0o600 } = {}) {` |
 | `writeTextAtomic` | 86-98 | 13 | `export function writeTextAtomic(file, text, { mode = 0o600 } = {}) {` |
 
-### lib/core/credentials.js（304 行 · 14 个函数）
+### lib\core\credentials.js（304 行 · 14 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -686,7 +688,7 @@
 | `readNpmToken` | 246-255 | 10 | `export function readNpmToken({ workspaceRoot = '' } = {}) {` |
 | `generateSshKey` | 264-303 | 40 | `export function generateSshKey(email, { workspaceRoot = '', force = false } = {}) {` |
 
-### lib/core/endpoints.js（120 行 · 6 个函数）
+### lib\core\endpoints.js（120 行 · 6 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -697,7 +699,7 @@
 | `contentsApiUrl` | 112-114 | 3 | `export function contentsApiUrl(owner, repo, encodedPath, encodedRef) {` |
 | `rawFileUrl` | 117-119 | 3 | `export function rawFileUrl(owner, repo, encodedRef, encodedPath) {` |
 
-### lib/core/exec.js（264 行 · 9 个函数）
+### lib\core\exec.js（264 行 · 9 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -711,7 +713,21 @@
 | `signal` | 234-241 | 8 | `const signal = (sig) => {` |
 | `finish` | 250-259 | 10 | `const finish = (code, errMsg) => {` |
 
-### lib/core/mirror-store.js（244 行 · 11 个函数）
+### lib\core\github-ip-store.js（185 行 · 9 个函数）
+
+| 函数 | 行号 | 行数 | 签名 |
+|------|------|------|------|
+| `normalizeIp` | 40-44 | 5 | `export function normalizeIp(raw) {` |
+| `ipStatePath` | 47-52 | 6 | `export function ipStatePath({ configDir = '' } = {}) {` |
+| `readIpSeed` | 55-63 | 9 | `export function readIpSeed(path = IP_SEED_PATH) {` |
+| `readIpState` | 66-86 | 21 | `export function readIpState(path = ipStatePath()) {` |
+| `writeIpState` | 89-98 | 10 | `export function writeIpState(state, path = ipStatePath()) {` |
+| `listIpCandidates` | 101-115 | 15 | `export function listIpCandidates({ seedPath = IP_SEED_PATH, stateFile = ipStatePath() } = {}) {` |
+| `usableGithubIps` | 124-142 | 19 | `export function usableGithubIps({ seedPath, stateFile } = {}) {` |
+| `invalidateIpCache` | 145-148 | 4 | `export function invalidateIpCache() {` |
+| `recordIpOutcome` | 155-184 | 30 | `export function recordIpOutcome(ip, { ok, error = '', stateFile = ipStatePath() } = {}) {` |
+
+### lib\core\mirror-store.js（244 行 · 11 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -727,7 +743,7 @@
 | `probeMirror` | 204-228 | 25 | `export async function probeMirror({` |
 | `probeAll` | 234-243 | 10 | `export async function probeAll({ seedPath, stateFile = statePath(), fetchImpl, timeoutMs, expectedBytes } = {}) {` |
 
-### lib/core/workspace-paths.js（109 行 · 4 个函数）
+### lib\core\workspace-paths.js（109 行 · 4 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -736,7 +752,7 @@
 | `saveWorkspacePaths` | 55-81 | 27 | `export function saveWorkspacePaths(paths, { by = 'ai' } = {}) {` |
 | `workspacePathsInjectionText` | 94-108 | 15 | `export function workspacePathsInjectionText(sep = '\n') {` |
 
-### lib/fsx.js（88 行 · 3 个函数）
+### lib\fsx.js（88 行 · 3 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -744,7 +760,7 @@
 | `chmodBestEffort` | 56-63 | 8 | `export function chmodBestEffort(fn, mode) {` |
 | `supportsMetadata` | 75-87 | 13 | `export function supportsMetadata(dirPath) {` |
 
-### lib/git/account-status.js（189 行 · 8 个函数）
+### lib\git\account-status.js（189 行 · 8 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -757,7 +773,7 @@
 | `refreshAccountStatus` | 144-159 | 16 | `export async function refreshAccountStatus({ workspaceRoot = '', token = '' } = {}) {` |
 | `updateAccountStatusQuota` | 175-188 | 14 | `export function updateAccountStatusQuota(apiQuota, { workspaceRoot = '' } = {}) {` |
 
-### lib/git/account.js（234 行 · 7 个函数）
+### lib\git\account.js（234 行 · 7 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -769,7 +785,7 @@
 | `quotaChannel` | 198-206 | 9 | `function quotaChannel(resources, key) {` |
 | `fetchApiQuota` | 218-233 | 16 | `export async function fetchApiQuota({ workspaceRoot = '', token = '' } = {}) {` |
 
-### lib/git/api.js（141 行 · 5 个函数）
+### lib\git\api.js（141 行 · 5 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -779,7 +795,7 @@
 | `isBadCredentials` | 117-119 | 3 | `export function isBadCredentials(reason = '') {` |
 | `detectRepoVisibility` | 126-140 | 15 | `export async function detectRepoVisibility({ repoPath = '', token = '' } = {}) {` |
 
-### lib/git/auth-device.js（386 行 · 16 个函数）
+### lib\git\auth-device.js（386 行 · 16 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -800,13 +816,13 @@
 | `runPollRequest` | 307-325 | 19 | `async function runPollRequest(generationAtPoll) {` |
 | `applyPollBody` | 328-369 | 42 | `function applyPollBody(polledBody, polledAtEpochMs) {` |
 
-### lib/git/browse.js（39 行 · 1 个函数）
+### lib\git\browse.js（39 行 · 1 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
 | `browseDir` | 17-38 | 22 | `export function browseDir(p = '', { root = '' } = {}) {` |
 
-### lib/git/ci.js（136 行 · 4 个函数）
+### lib\git\ci.js（136 行 · 4 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -815,7 +831,7 @@
 | `summarizeRuns` | 67-80 | 14 | `export function summarizeRuns(runs = []) {` |
 | `waitForCi` | 92-135 | 44 | `export async function waitForCi({` |
 
-### lib/git/clone-download.js（524 行 · 19 个函数）
+### lib\git\clone-download.js（524 行 · 19 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -839,7 +855,7 @@
 | `altMirrors` | 392-400 | 9 | `const altMirrors = (() => {` |
 | `mkHeaders` | 401-408 | 8 | `const mkHeaders = (raw, withRange) => {` |
 
-### lib/git/clone-history-mode.js（197 行 · 4 个函数）
+### lib\git\clone-history-mode.js（197 行 · 4 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -848,7 +864,7 @@
 | `cloneWithGitFetch` | 110-196 | 87 | `export async function cloneWithGitFetch({` |
 | `run` | 131-135 | 5 | `const run = (args) => {` |
 
-### lib/git/clone-history.js（176 行 · 5 个函数）
+### lib\git\clone-history.js（176 行 · 5 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -858,7 +874,7 @@
 | `fetchCommitChain` | 123-157 | 35 | `export async function fetchCommitChain({ owner, repo, head, depth = DEFAULT_HISTORY_DEPTH, apiGet } = {}) {` |
 | `planReplay` | 168-175 | 8 | `export function planReplay(commits) {` |
 
-### lib/git/clone-jobs.js（251 行 · 15 个函数）
+### lib\git\clone-jobs.js（251 行 · 15 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -878,13 +894,13 @@
 | `setPreview` | 237-245 | 9 | `export function setPreview(key, data) {` |
 | `__resetCloneJobs` | 248-250 | 3 | `export function __resetCloneJobs() {` |
 
-### lib/git/clone-replay-io.js（179 行 · 1 个函数）
+### lib\git\clone-replay-io.js（179 行 · 1 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
 | `createReplayIo` | 48-178 | 131 | `export function createReplayIo({` |
 
-### lib/git/clone-replay.js（276 行 · 18 个函数）
+### lib\git\clone-replay.js（276 行 · 18 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -907,25 +923,25 @@
 | `localBranchRef` | 268-270 | 3 | `export function localBranchRef(branch) {` |
 | `markerJson` | 273-275 | 3 | `export function markerJson({ branch = '', replayedSha = '', at = '' } = {}) {` |
 
-### lib/git/clone.js（452 行 · 7 个函数）
+### lib\git\clone.js（454 行 · 7 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
 | `isPartialCloneDir` | 49-56 | 8 | `export function isPartialCloneDir(dir) {` |
 | `resolveMaxCloneFileMB` | 69-72 | 4 | `export function resolveMaxCloneFileMB(cfg = {}) {` |
-| `enclosingGitRoot` | 89-107 | 19 | `export function enclosingGitRoot(dir) {` |
-| `cloneViaApi` | 116-350 | 235 | `export async function cloneViaApi({` |
-| `cleanupPartial` | 363-367 | 5 | `async function cleanupPartial(dir) {` |
-| `classifyCloneFailure` | 381-394 | 14 | `export function classifyCloneFailure(failed = []) {` |
-| `previewClone` | 422-451 | 30 | `export async function previewClone({ target = '', token = '', branch = '', maxFileMB = DEFAULT_MAX_FILE_MB } = {}) {` |
+| `enclosingGitRoot` | 89-109 | 21 | `export function enclosingGitRoot(dir) {` |
+| `cloneViaApi` | 118-352 | 235 | `export async function cloneViaApi({` |
+| `cleanupPartial` | 365-369 | 5 | `async function cleanupPartial(dir) {` |
+| `classifyCloneFailure` | 383-396 | 14 | `export function classifyCloneFailure(failed = []) {` |
+| `previewClone` | 424-453 | 30 | `export async function previewClone({ target = '', token = '', branch = '', maxFileMB = DEFAULT_MAX_FILE_MB } = {}) {` |
 
-### lib/git/cloud.js（47 行 · 1 个函数）
+### lib\git\cloud.js（47 行 · 1 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
 | `listCloudRepos` | 21-46 | 26 | `export async function listCloudRepos({ token = '', perPage = 100 } = {}) {` |
 
-### lib/git/commit-message.js（142 行 · 6 个函数）
+### lib\git\commit-message.js（142 行 · 6 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -936,14 +952,14 @@
 | `buildCommitMessage` | 94-136 | 43 | `export function buildCommitMessage(input) {` |
 | `describeMessageForms` | 139-141 | 3 | `export function describeMessageForms() {` |
 
-### lib/git/cred-env.js（88 行 · 2 个函数）
+### lib\git\cred-env.js（88 行 · 2 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
 | `buildSshEnvPrefix` | 21-23 | 3 | `function buildSshEnvPrefix(keyPath) {` |
 | `buildCredEnv` | 30-88 | 59 | `export function buildCredEnv({ workspaceRoot = '' } = {}) {` |
 
-### lib/git/exempt-markers.js（354 行 · 14 个函数）
+### lib\git\exempt-markers.js（354 行 · 14 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -962,7 +978,7 @@
 | `isSampleExemptDir` | 303-323 | 21 | `export function isSampleExemptDir(repoPath, relPath = '') {` |
 | `isTestExemptDir` | 333-353 | 21 | `export function isTestExemptDir(repoPath, relPath = '') {` |
 
-### lib/git/filemode.js（182 行 · 9 个函数）
+### lib\git\filemode.js（182 行 · 9 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -976,7 +992,7 @@
 | `filemodeHint` | 168-172 | 5 | `export function filemodeHint(value) {` |
 | `configFileOf` | 175-178 | 4 | `export function configFileOf(repoPath) {` |
 
-### lib/git/hooks.js（92 行 · 3 个函数）
+### lib\git\hooks.js（92 行 · 3 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -984,26 +1000,28 @@
 | `probeHooks` | 61-84 | 24 | `export function probeHooks(repoPath) {` |
 | `describeHooks` | 87-91 | 5 | `export function describeHooks(probe) {` |
 
-### lib/git/identity-rewrite.js（298 行 · 14 个函数）
+### lib\git\identity-rewrite.js（347 行 · 16 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
-| `wrongIdentityEmails` | 31-43 | 13 | `export function wrongIdentityEmails({ account = null, extra = [] } = {}) {` |
-| `shq` | 46-48 | 3 | `function shq(s) {` |
-| `parseGithubRepo` | 55-62 | 8 | `export function parseGithubRepo(url) {` |
-| `identityHits` | 65-80 | 16 | `export function identityHits(repoPath, { runGit, wrongEmails, branch = '' } = {}) {` |
-| `buildEnvFilter` | 83-92 | 10 | `function buildEnvFilter(canonicalName, canonicalEmail, wrongEmails) {` |
-| `rewriteRepoIdentity` | 108-139 | 32 | `export function rewriteRepoIdentity(repoPath, opts = {}) {` |
-| `countCommits` | 142-144 | 3 | `function countCommits(repoPath, branch, runGit) {` |
-| `preflightRepo` | 150-165 | 16 | `function preflightRepo(repoPath, { runGit }) {` |
-| `rewriteBranch` | 172-193 | 22 | `function rewriteBranch(repoPath, branch, { runGit, canonical, wrongEmails, timestamp, hits, before }) {` |
-| `pushRewrittenBranch` | 200-217 | 18 | `function pushRewrittenBranch(repoPath, branch, { runGit, pushUrl, oldSha, credEnv }) {` |
-| `rewriteIdentities` | 225-236 | 12 | `export function rewriteIdentities(repoPaths = [], opts = {}) {` |
-| `legacyIdentityReport` | 247-256 | 10 | `export function legacyIdentityReport(repoPath, { runGit, wrongEmails = [], branch = '' } = {}) {` |
-| `buildLegacyIdentityHint` | 264-271 | 8 | `export function buildLegacyIdentityHint(report = {}, canonical = null) {` |
-| `formatIdentityRewriteReport` | 278-297 | 20 | `export function formatIdentityRewriteReport(summary = {}) {` |
+| `wrongIdentityEmails` | 38-50 | 13 | `export function wrongIdentityEmails({ account = null, extra = [] } = {}) {` |
+| `shq` | 53-55 | 3 | `function shq(s) {` |
+| `parseGithubRepo` | 62-69 | 8 | `export function parseGithubRepo(url) {` |
+| `globToRegExp` | 73-76 | 4 | `function globToRegExp(glob) {` |
+| `branchRef` | 83-87 | 5 | `function branchRef(branch) {` |
+| `identityHits` | 89-108 | 20 | `export function identityHits(repoPath, { runGit, wrongEmails, branch = '' } = {}) {` |
+| `buildEnvFilter` | 111-120 | 10 | `function buildEnvFilter(canonicalName, canonicalEmail, wrongEmails) {` |
+| `rewriteRepoIdentity` | 136-174 | 39 | `export function rewriteRepoIdentity(repoPath, opts = {}) {` |
+| `countCommits` | 177-179 | 3 | `function countCommits(repoPath, branch, runGit) {` |
+| `preflightRepo` | 185-200 | 16 | `function preflightRepo(repoPath, { runGit }) {` |
+| `rewriteBranch` | 207-235 | 29 | `function rewriteBranch(repoPath, branch, { runGit, canonical, wrongEmails, timestamp, hits, before }) {` |
+| `pushRewrittenBranch` | 242-259 | 18 | `function pushRewrittenBranch(repoPath, branch, { runGit, pushUrl, oldSha, credEnv }) {` |
+| `rewriteIdentities` | 267-278 | 12 | `export function rewriteIdentities(repoPaths = [], opts = {}) {` |
+| `legacyIdentityReport` | 289-305 | 17 | `export function legacyIdentityReport(repoPath, { runGit, wrongEmails = [], branch = '' } = {}) {` |
+| `buildLegacyIdentityHint` | 313-320 | 8 | `export function buildLegacyIdentityHint(report = {}, canonical = null) {` |
+| `formatIdentityRewriteReport` | 327-346 | 20 | `export function formatIdentityRewriteReport(summary = {}) {` |
 
-### lib/git/identity.js（151 行 · 8 个函数）
+### lib\git\identity.js（151 行 · 8 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1016,13 +1034,13 @@
 | `readCfg` | 126-129 | 4 | `const readCfg = (key) => {` |
 | `stillMissing` | 147-147 | 1 | `const stillMissing = (id.missing.name && !written.some((w) => w.startsWith('user.name=')))` |
 
-### lib/git/ignore.js（72 行 · 1 个函数）
+### lib\git\ignore.js（72 行 · 1 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
 | `ensureGitignore` | 29-71 | 43 | `export async function ensureGitignore(repoPath, { customIgnorePatterns = '', onlyPaths = null, scanSensitive = true } = {}) {` |
 
-### lib/git/index-format.js（183 行 · 9 个函数）
+### lib\git\index-format.js（183 行 · 9 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1036,7 +1054,7 @@
 | `listIndexFiles` | 173-177 | 5 | `export function listIndexFiles(dir) {` |
 | `indexDirOf` | 180-182 | 3 | `export function indexDirOf(filePath) {` |
 
-### lib/git/init-compat.js（242 行 · 8 个函数）
+### lib\git\init-compat.js（242 行 · 8 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1049,7 +1067,7 @@
 | `ensureUsableLocalRepo` | 221-236 | 16 | `export function ensureUsableLocalRepo(dir, { branch = 'master', remoteUrl = '', remoteName = 'origin', chmodOk, gitInit } = {}) {` |
 | `hasGitDir` | 239-241 | 3 | `export function hasGitDir(dir) {` |
 
-### lib/git/issues.js（307 行 · 8 个函数）
+### lib\git\issues.js（307 行 · 8 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1062,16 +1080,17 @@
 | `issueAction` | 119-202 | 84 | `export async function issueAction({` |
 | `pullAction` | 222-306 | 85 | `export async function pullAction({` |
 
-### lib/git/post-push.js（102 行 · 4 个函数）
+### lib\git\post-push.js（118 行 · 5 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
-| `readPkgVersion` | 21-28 | 8 | `export function readPkgVersion(repoPath) {` |
-| `updateRemoteTrackingRef` | 34-43 | 10 | `export function updateRemoteTrackingRef(repoPath, branchRef, refTarget) {` |
-| `ensureAuxSshRemote` | 49-65 | 17 | `export function ensureAuxSshRemote(repoPath, owner, repo, result = {}) {` |
-| `autoTagDSHProject` | 72-101 | 30 | `export async function autoTagDSHProject({ repoPath = '', version = '', commitSha = '', owner = '', repo = '', token = '' } = {}) {` |
+| `setPostPushFetchDeps` | 32-34 | 3 | `export function setPostPushFetchDeps(impl) {` |
+| `readPkgVersion` | 37-44 | 8 | `export function readPkgVersion(repoPath) {` |
+| `updateRemoteTrackingRef` | 50-59 | 10 | `export function updateRemoteTrackingRef(repoPath, branchRef, refTarget) {` |
+| `ensureAuxSshRemote` | 65-81 | 17 | `export function ensureAuxSshRemote(repoPath, owner, repo, result = {}) {` |
+| `autoTagDSHProject` | 88-117 | 30 | `export async function autoTagDSHProject({ repoPath = '', version = '', commitSha = '', owner = '', repo = '', token = '' } = {}) {` |
 
-### lib/git/push-diagnose.js（143 行 · 3 个函数）
+### lib\git\push-diagnose.js（143 行 · 3 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1079,7 +1098,7 @@
 | `classifyPushFailure` | 109-129 | 21 | `export function classifyPushFailure(text = '', opts = {}) {` |
 | `describePushDiagnosis` | 137-142 | 6 | `export function describePushDiagnosis(dg = {}) {` |
 
-### lib/git/push.js（543 行 · 10 个函数）
+### lib\git\push.js（543 行 · 10 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1094,7 +1113,7 @@
 | `readmeCheckHint` | 476-481 | 6 | `export function readmeCheckHint(repoPath) {` |
 | `pushCurrentBranch` | 490-542 | 53 | `export async function pushCurrentBranch({ repoPath = '', pushMethod = 'ssh', remote = '' } = {}) {` |
 
-### lib/git/remote-resolve.js（147 行 · 6 个函数）
+### lib\git\remote-resolve.js（147 行 · 6 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1105,7 +1124,7 @@
 | `scoreRemote` | 57-80 | 24 | `export function scoreRemote(cand = {}, { owner = '', repo = '', preferSsh443 = true } = {}) {` |
 | `resolveGithubRemote` | 87-146 | 60 | `export function resolveGithubRemote({ repoPath = '', owner = '', repo = '', preferSsh443 = true, dryRun = false } = {}) {` |
 
-### lib/git/remote.js（164 行 · 5 个函数）
+### lib\git\remote.js（164 行 · 5 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1115,7 +1134,7 @@
 | `parseOwnerRepoFromRemote` | 137-144 | 8 | `export function parseOwnerRepoFromRemote(remoteUrl) {` |
 | `setVisibility` | 147-163 | 17 | `export async function setVisibility({ owner = '', repo = '', visibility = '', token = '', repoPath = '' } = {}) {` |
 
-### lib/git/rename.js（138 行 · 3 个函数）
+### lib\git\rename.js（138 行 · 3 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1123,7 +1142,7 @@
 | `remotesPointingTo` | 57-69 | 13 | `export function remotesPointingTo(repoPath, owner, repo) {` |
 | `renameRepo` | 76-137 | 62 | `export async function renameRepo({` |
 
-### lib/git/repo-index.js（529 行 · 19 个函数）
+### lib\git\repo-index.js（529 行 · 19 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1134,20 +1153,20 @@
 | `collectProjectSkills` | 101-131 | 31 | `export async function collectProjectSkills(projectPath) {` |
 | `exists` | 134-136 | 3 | `async function exists(p) {` |
 | `parseManualVisibility` | 139-151 | 13 | `export function parseManualVisibility(existingContent) {` |
-| `queryGitHubVisibility` | 154-165 | 12 | `async function queryGitHubVisibility(repoName, token, owner = 'EIGHTfs') {` |
+| `queryGitHubVisibility` | 154-165 | 12 | `async function queryGitHubVisibility(repoName, token, owner = '') {` |
 | `remoteToRepoInfo` | 168-177 | 10 | `function remoteToRepoInfo(remote, visibility) {` |
 | `buildRepoIndexVisibility` | 180-196 | 17 | `async function buildRepoIndexVisibility({ repos, token, manualVisibility, owner }) {` |
 | `buildRepoIndexLocalOnly` | 199-212 | 14 | `async function buildRepoIndexLocalOnly({ workspaceRoot, repos, localOnlyExtra }) {` |
-| `buildRepoIndex` | 219-265 | 47 | `export async function buildRepoIndex({ workspaceRoot, depth = 20, extraRepos = [], extraReposFile = '', token = '', manualVisibility = {}, localOnlyExtra = [], owner = 'EIGHTfs', offline = false, maxRepos = 200 } = {}) {` |
+| `buildRepoIndex` | 219-265 | 47 | `export async function buildRepoIndex({ workspaceRoot, depth = 20, extraRepos = [], extraReposFile = '', token = '', manualVisibility = {}, localOnlyExtra = [], owner = '', offline = false, maxRepos = 200 } = {}) {` |
 | `repoList` | 236-243 | 8 | `const repoList = (await Promise.all(ownedRepos.map(async (r) => {` |
-| `syncRepoIndex` | 271-295 | 25 | `export function syncRepoIndex({ content, workspaceRoot = '', owner = 'EIGHTfs', syncTarget = '' } = {}) {` |
+| `syncRepoIndex` | 271-295 | 25 | `export function syncRepoIndex({ content, workspaceRoot = '', owner = '', syncTarget = '' } = {}) {` |
 | `mergeFreshIntoExisting` | 310-357 | 48 | `function mergeFreshIntoExisting(existing, freshContent) {` |
-| `updateRepoIndex` | 374-404 | 31 | `export async function updateRepoIndex({ workspaceRoot = '', token = '', owner = 'EIGHTfs', depth = 20, extraRepos = [], extraReposFile = '', syncTarget = '', offline = false, maxRepos = 200, mode = 'rebuild', cloudRepos = [], repoName = '', remoteState = {}, localState = null } = {}) {` |
-| `maintainRepoIndex` | 411-414 | 4 | `export async function maintainRepoIndex({ workspaceRoot = '', token = '', owner = 'EIGHTfs', depth = 20, extraRepos = [], extraReposFile = '', syncTarget = '', offline = false, maxRepos = 200 } = {}) {` |
-| `mergeCloudReposIntoIndex` | 429-482 | 54 | `export function mergeCloudReposIntoIndex({ workspaceRoot = '', owner = 'EIGHTfs', cloudRepos = [], syncTarget = '' } = {}) {` |
+| `updateRepoIndex` | 374-404 | 31 | `export async function updateRepoIndex({ workspaceRoot = '', token = '', owner = '', depth = 20, extraRepos = [], extraReposFile = '', syncTarget = '', offline = false, maxRepos = 200, mode = 'rebuild', cloudRepos = [], repoName = '', remoteState = {}, localState = null } = {}) {` |
+| `maintainRepoIndex` | 411-414 | 4 | `export async function maintainRepoIndex({ workspaceRoot = '', token = '', owner = '', depth = 20, extraRepos = [], extraReposFile = '', syncTarget = '', offline = false, maxRepos = 200 } = {}) {` |
+| `mergeCloudReposIntoIndex` | 429-482 | 54 | `export function mergeCloudReposIntoIndex({ workspaceRoot = '', owner = '', cloudRepos = [], syncTarget = '' } = {}) {` |
 | `updateRepoRemoteStateInIndex` | 499-528 | 30 | `export function updateRepoRemoteStateInIndex({ workspaceRoot = '', repoName = '', remoteState = {}, localState = null, syncTarget = '' } = {}) {` |
 
-### lib/git/repos.js（236 行 · 11 个函数）
+### lib\git\repos.js（236 行 · 11 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1163,7 +1182,7 @@
 | `describeRepo` | 190-207 | 18 | `export function describeRepo(repoPath = '') {` |
 | `describeRepoAsync` | 216-235 | 20 | `export async function describeRepoAsync(repoPath = '') {` |
 
-### lib/git/scan-runner.js（159 行 · 9 个函数）
+### lib\git\scan-runner.js（159 行 · 9 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1171,13 +1190,13 @@
 | `emptyLive` | 44-46 | 3 | `function emptyLive() {` |
 | `readScanLive` | 49-61 | 13 | `export function readScanLive({ workspaceRoot = '' } = {}) {` |
 | `resetScanLive` | 64-71 | 8 | `export function resetScanLive({ workspaceRoot = '' } = {}) {` |
-| `runScan` | 78-113 | 36 | `export function runScan({ root = '', owner = 'EIGHTfs', workspaceRoot = '' } = {}) {` |
+| `runScan` | 78-113 | 36 | `export function runScan({ root = '', owner = '', workspaceRoot = '' } = {}) {` |
 | `notifyWaiters` | 116-121 | 6 | `function notifyWaiters() {` |
 | `waitScanDelta` | 127-153 | 27 | `export async function waitScanDelta({ from = 0, timeoutMs = 60_000, workspaceRoot = '' } = {}) {` |
 | `collect` | 130-139 | 10 | `const collect = () => {` |
 | `stopScanWatch` | 156-159 | 4 | `export function stopScanWatch({ workspaceRoot = '' } = {}) {` |
 
-### lib/git/sensitive.js（164 行 · 5 个函数）
+### lib\git\sensitive.js（164 行 · 5 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1187,7 +1206,25 @@
 | `scanSensitiveFiles` | 122-163 | 42 | `export async function scanSensitiveFiles(repoPath, { onlyPaths = null } = {}) {` |
 | `walk` | 145-160 | 16 | `const walk = async (dir, rel) => {` |
 
-### lib/git/transport.js（520 行 · 19 个函数）
+### lib\git\tag.js（305 行 · 13 个函数）
+
+| 函数 | 行号 | 行数 | 签名 |
+|------|------|------|------|
+| `isValidTagName` | 31-305 | 275 | `export function isValidTagName(name) {` |
+| `headSha` | 45-48 | 4 | `function headSha(repoPath) {` |
+| `describeCommit` | 51-55 | 5 | `export function describeCommit(repoPath, sha) {` |
+| `localTagExists` | 58-61 | 4 | `export function localTagExists(repoPath, tag) {` |
+| `listLocalTags` | 64-70 | 7 | `export function listLocalTags({ repoPath = '', pattern = '' } = {}) {` |
+| `classifyCreateResult` | 73-80 | 8 | `function classifyCreateResult(response, tag) {` |
+| `createTagRefViaApi` | 92-120 | 29 | `export async function createTagRefViaApi({` |
+| `resolveOwnerRepo` | 123-127 | 5 | `export function resolveOwnerRepo(repoPath) {` |
+| `createTag` | 143-185 | 43 | `export async function createTag({` |
+| `pushTag` | 194-243 | 50 | `export async function pushTag({` |
+| `targetSha` | 203-207 | 5 | `const targetSha = (() => {` |
+| `deleteTag` | 249-289 | 41 | `export async function deleteTag({` |
+| `listRemoteTags` | 292-304 | 13 | `export async function listRemoteTags({ owner = '', repo = '', token = '', fetchImpl = githubFetch } = {}) {` |
+
+### lib\git\transport.js（520 行 · 19 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1211,7 +1248,7 @@
 | `liveRemoteHeadAsync` | 469-519 | 51 | `export async function liveRemoteHeadAsync({ repoPath = '', branch = '', remote = '', budgetMs = 0 } = {}) {` |
 | `stepTimeout` | 482-487 | 6 | `const stepTimeout = (capMs) => {` |
 
-### lib/git/visibility.js（120 行 · 7 个函数）
+### lib\git\visibility.js（120 行 · 7 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1223,7 +1260,7 @@
 | `resolveOwnerVisibility` | 64-90 | 27 | `export async function resolveOwnerVisibility({ owner = '', repo = '', token = '', ttlMs = DEFAULT_TTL_MS } = {}) {` |
 | `resolveRepoVisibility` | 102-119 | 18 | `export async function resolveRepoVisibility(repoPath, token = '', { ttlMs = DEFAULT_TTL_MS } = {}) {` |
 
-### lib/git/wrapped-git.js（68 行 · 3 个函数）
+### lib\git\wrapped-git.js（68 行 · 3 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1231,7 +1268,7 @@
 | `runWrappedGit` | 34-47 | 14 | `export function runWrappedGit(args = [], { workspaceRoot = '' } = {}) {` |
 | `runWrappedGitCapture` | 53-68 | 16 | `export function runWrappedGitCapture(args = [], { workspaceRoot = '' } = {}) {` |
 
-### lib/http/index.js（273 行 · 12 个函数）
+### lib\http\index.js（273 行 · 12 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1248,7 +1285,7 @@
 | `done` | 234-237 | 4 | `const done = () => {` |
 | `routeRequest` | 257-273 | 17 | `export function routeRequest(req = {}, handlers = {}) {` |
 
-### lib/npm/account.js（65 行 · 5 个函数）
+### lib\npm\account.js（65 行 · 5 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1258,7 +1295,7 @@
 | `buildNpmAccountStatus` | 40-42 | 3 | `export function buildNpmAccountStatus({ user = '', registry = '', ok = false, error = '' } = {}) {` |
 | `renderNpmAccountBlock` | 50-64 | 15 | `export function renderNpmAccountBlock(snap = {}, { configured = false, maskedToken = '', registry = '' } = {}) {` |
 
-### lib/npm/install.js（238 行 · 10 个函数）
+### lib\npm\install.js（238 行 · 10 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1273,7 +1310,7 @@
 | `push` | 191-198 | 8 | `const push = (buf) => {` |
 | `installProgress` | 226-237 | 12 | `export function installProgress({ consume = false } = {}) {` |
 
-### lib/npm/local-registry.js（243 行 · 5 个函数）
+### lib\npm\local-registry.js（243 行 · 5 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1283,7 +1320,7 @@
 | `proxyToUpstream` | 75-92 | 18 | `async function proxyToUpstream(req, res) {` |
 | `runLocalPreview` | 174-242 | 69 | `export async function runLocalPreview({` |
 
-### lib/npm/npmrc.js（74 行 · 5 个函数）
+### lib\npm\npmrc.js（74 行 · 5 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1293,7 +1330,7 @@
 | `writeNpmrc` | 56-64 | 9 | `export function writeNpmrc({ workspaceRoot = '', registry = 'https://registry.npmjs.org/', token = '' } = {}) {` |
 | `npmArgs` | 67-73 | 7 | `export function npmArgs({ npmrcFile = '', registry = DEFAULT_REGISTRY } = {}) {` |
 
-### lib/npm/publish.js（315 行 · 8 个函数）
+### lib\npm\publish.js（315 行 · 8 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1306,20 +1343,25 @@
 | `appendPublishLog` | 151-159 | 9 | `function appendPublishLog(line, { workspaceRoot = '' } = {}) {` |
 | `publishPackage` | 166-314 | 149 | `export async function publishPackage({` |
 
-### lib/npm/registry.js（172 行 · 8 个函数）
+### lib\npm\registry.js（234 行 · 13 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
 | `normalizeRegistry` | 15-23 | 9 | `export function normalizeRegistry(v = '') {` |
-| `resolveNpmBin` | 32-54 | 23 | `export function resolveNpmBin({ env = process.env } = {}) {` |
+| `resolveNpmBin` | 32-66 | 35 | `export function resolveNpmBin({ env = process.env } = {}) {` |
 | `probe` | 35-37 | 3 | `const probe = (p) => {` |
-| `runNpm` | 74-107 | 34 | `export function runNpm(args = [], { timeoutMs = NPM_TIMEOUT_MS, env = {}, cwd = '', maxBuffer } = {}) {` |
-| `parseWhoami` | 110-113 | 4 | `export function parseWhoami(text = '') {` |
-| `whoami` | 116-121 | 6 | `export function whoami({ npmArgs = [], timeoutMs = NPM_TIMEOUT_MS, env = {} } = {}) {` |
-| `listOwnedPackages` | 129-142 | 14 | `export async function listOwnedPackages(user, { registry = DEFAULT_REGISTRY, timeoutMs = NPM_TIMEOUT_MS, size = 50 } = {}) {` |
-| `searchPackages` | 143-171 | 29 | `export async function searchPackages(q, { registry = DEFAULT_REGISTRY, timeoutMs = NPM_TIMEOUT_MS, size = 20 } = {}) {` |
+| `find` | 38-46 | 9 | `const find = (dirs) => {` |
+| `resolveNpmCli` | 73-86 | 14 | `function resolveNpmCli(bin = '') {` |
+| `probe` | 74-76 | 3 | `const probe = (p) => {` |
+| `resolveNpmNodeExe` | 89-99 | 11 | `function resolveNpmNodeExe(cli = '') {` |
+| `probe` | 90-92 | 3 | `const probe = (p) => {` |
+| `runNpm` | 119-169 | 51 | `export function runNpm(args = [], { timeoutMs = NPM_TIMEOUT_MS, env = {}, cwd = '', maxBuffer } = {}) {` |
+| `parseWhoami` | 172-175 | 4 | `export function parseWhoami(text = '') {` |
+| `whoami` | 178-183 | 6 | `export function whoami({ npmArgs = [], timeoutMs = NPM_TIMEOUT_MS, env = {} } = {}) {` |
+| `listOwnedPackages` | 191-204 | 14 | `export async function listOwnedPackages(user, { registry = DEFAULT_REGISTRY, timeoutMs = NPM_TIMEOUT_MS, size = 50 } = {}) {` |
+| `searchPackages` | 205-233 | 29 | `export async function searchPackages(q, { registry = DEFAULT_REGISTRY, timeoutMs = NPM_TIMEOUT_MS, size = 20 } = {}) {` |
 
-### lib/npm/smoke.js（273 行 · 7 个函数）
+### lib\npm\smoke.js（273 行 · 7 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1331,7 +1373,7 @@
 | `entrySpecsOf` | 137-153 | 17 | `export function entrySpecsOf(pkg) {` |
 | `smokeTestPackage` | 156-272 | 117 | `export async function smokeTestPackage({ dir = '', workspaceRoot = '', registry = '', timeoutMs = SMOKE_TIMEOUT_MS } = {}) {` |
 
-### lib/npm/unpublish.js（156 行 · 3 个函数）
+### lib\npm\unpublish.js（156 行 · 3 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1339,7 +1381,7 @@
 | `preflightUnpublish` | 42-88 | 47 | `export async function preflightUnpublish({ name = '', version = '', wholePackage = false, registry = DEFAULT_REGISTRY, timeoutMs = NPM_TIMEOUT_MS, fetchImpl = globalThis.fetch } = {}) {` |
 | `unpublishPackage` | 95-155 | 61 | `export async function unpublishPackage({` |
 
-### lib/plugin/auto-detect.js（92 行 · 4 个函数）
+### lib\plugin\auto-detect.js（92 行 · 4 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1348,7 +1390,7 @@
 | `detectCompletion` | 65-76 | 12 | `export function detectCompletion(text, { trigger = DEFAULT_TRIGGER_PATTERN, block = DEFAULT_BLOCK_PATTERN } = {}) {` |
 | `shouldAutoPush` | 85-92 | 8 | `export function shouldAutoPush({ text, permitted, opts } = {}) {` |
 
-### lib/plugin/auto-push.js（154 行 · 6 个函数）
+### lib\plugin\auto-push.js（154 行 · 6 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1359,7 +1401,7 @@
 | `gateCommit` | 109-118 | 10 | `async function gateCommit(repoPath) {` |
 | `runAutoPush` | 120-140 | 21 | `async function runAutoPush(session, turn, log2) {` |
 
-### lib/plugin/index.js（251 行 · 10 个函数）
+### lib\plugin\index.js（251 行 · 10 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1374,7 +1416,7 @@
 | `setDefineToolOverride` | 240-250 | 11 | `export function setDefineToolOverride(fn) { defineToolOverride = fn; }` |
 | `loadDefineTool` | 241-250 | 10 | `export async function loadDefineTool(log) {` |
 
-### lib/preprocess/providers.js（238 行 · 10 个函数）
+### lib\preprocess\providers.js（238 行 · 10 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1389,7 +1431,7 @@
 | `primeCommitContributions` | 212-229 | 18 | `export async function primeCommitContributions() {` |
 | `getCommitContributions` | 235-237 | 3 | `export function getCommitContributions() {` |
 
-### lib/self/index.js（197 行 · 5 个函数）
+### lib\self\index.js（197 行 · 5 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1399,13 +1441,13 @@
 | `versionInfo` | 169-181 | 13 | `export function versionInfo(pkgJson = '') {` |
 | `helpSync` | 190-196 | 7 | `export function helpSync(helpText = '', knownFlags = []) {` |
 
-### lib/skip-dirs.js（27 行 · 1 个函数）
+### lib\skip-dirs.js（27 行 · 1 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
 | `getSkipSet` | 24-26 | 3 | `export function getSkipSet() {` |
 
-### scripts/build-client.mjs（146 行 · 4 个函数）
+### scripts\build-client.mjs（146 行 · 4 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1414,7 +1456,7 @@
 | `checkShape` | 87-96 | 10 | `export function checkShape(code) {` |
 | `main` | 110-141 | 32 | `function main(argv = process.argv.slice(2)) {` |
 
-### scripts/bump-version.mjs（179 行 · 5 个函数）
+### scripts\bump-version.mjs（179 行 · 5 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1424,14 +1466,20 @@
 | `readJson` | 68-70 | 3 | `function readJson(p) {` |
 | `buildVersionLine` | 83-100 | 18 | `function buildVersionLine(oldLine, newVer, oldVer, message, commentOverride = '') {` |
 
-### scripts/check.mjs（207 行 · 2 个函数）
+### scripts\check-upstream.mjs（64 行 · 1 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
-| `collectJs` | 22-31 | 10 | `function collectJs(dir, acc = []) {` |
-| `collectJson` | 34-42 | 9 | `function collectJson(dir, acc = []) {` |
+| `getText` | 10-20 | 11 | `async function getText(url) {` |
 
-### scripts/doc-func.mjs（213 行 · 12 个函数）
+### scripts\check.mjs（223 行 · 2 个函数）
+
+| 函数 | 行号 | 行数 | 签名 |
+|------|------|------|------|
+| `collectJs` | 23-32 | 10 | `function collectJs(dir, acc = []) {` |
+| `collectJson` | 35-43 | 9 | `function collectJson(dir, acc = []) {` |
+
+### scripts\doc-func.mjs（213 行 · 12 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1448,7 +1496,7 @@
 | `checkFuncDrift` | 166-178 | 13 | `export function checkFuncDrift({ hostPath, root, includeDirs = DEFAULT_SCAN_DIRS } = {}) {` |
 | `out` | 188-188 | 1 | `const out = (msg) => console.log(msg);` |
 
-### scripts/doc-tree.mjs（458 行 · 20 个函数）
+### scripts\doc-tree.mjs（458 行 · 20 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1473,7 +1521,7 @@
 | `filesOf` | 402-402 | 1 | `const filesOf = (r) => gitLsFiles(r);` |
 | `mapOf` | 403-403 | 1 | `const mapOf = (r) => loadMapping(r);` |
 
-### scripts/doc-version.mjs（150 行 · 6 个函数）
+### scripts\doc-version.mjs（150 行 · 6 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1484,7 +1532,7 @@
 | `checkVersionDrift` | 69-77 | 9 | `export function checkVersionDrift({ hostPath, root, versionSource = '' } = {}) {` |
 | `out` | 94-94 | 1 | `const out = (msg) => console.log(msg);` |
 
-### scripts/scan-repos.mjs（167 行 · 9 个函数）
+### scripts\scan-repos.mjs（169 行 · 9 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1493,20 +1541,20 @@
 | `indexFile` | 36-37 | 2 | `function indexFile(wr) { return join(cfgDir(wr), 'dsh-repo-index.json'); }` |
 | `cfgDir` | 37-38 | 2 | `function cfgDir(wr) { return credentialsDir({ workspaceRoot: wr \|\| REPO_ROOT }); }` |
 | `tmpPathOf` | 39-40 | 2 | `function tmpPathOf(p) { return `${p}.${process.pid}.tmp`; }` |
-| `main` | 47-104 | 58 | `async function main() {` |
-| `pruneIndex` | 107-131 | 25 | `function pruneIndex({ workspaceRoot, owner, scanned }) {` |
-| `pushLive` | 134-145 | 12 | `function pushLive({ workspaceRoot, found, done }) {` |
-| `appendIndexEntry` | 148-162 | 15 | `function appendIndexEntry({ workspaceRoot, entry, owner }) {` |
+| `main` | 47-106 | 60 | `async function main() {` |
+| `pruneIndex` | 109-133 | 25 | `function pruneIndex({ workspaceRoot, owner, scanned }) {` |
+| `pushLive` | 136-147 | 12 | `function pushLive({ workspaceRoot, found, done }) {` |
+| `appendIndexEntry` | 150-164 | 15 | `function appendIndexEntry({ workspaceRoot, entry, owner }) {` |
 
-### scripts/scan-version.mjs（127 行 · 3 个函数）
+### scripts\scan-version.mjs（128 行 · 3 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
-| `readmeVersion` | 36-66 | 31 | `export function readmeVersion(text = '') {` |
-| `cmp` | 56-63 | 8 | `const cmp = (a, b) => {` |
-| `main` | 68-124 | 57 | `function main() {` |
+| `readmeVersion` | 36-67 | 32 | `export function readmeVersion(text = '') {` |
+| `cmp` | 57-64 | 8 | `const cmp = (a, b) => {` |
+| `main` | 69-125 | 57 | `function main() {` |
 
-### scripts/version-source.mjs（188 行 · 9 个函数）
+### scripts\version-source.mjs（188 行 · 9 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1520,7 +1568,7 @@
 | `readReleases` | 126-133 | 8 | `export function readReleases(repoPath) {` |
 | `buildReadmeVersionTable` | 151-185 | 35 | `export function buildReadmeVersionTable(repoPath) {` |
 
-### test/app/test-auth-endpoints.mjs（401 行 · 8 个函数）
+### test\app\test-auth-endpoints.mjs（446 行 · 9 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1531,9 +1579,10 @@
 | `postJson` | 104-106 | 3 | `function postJson(url, body = {}) {` |
 | `getJson` | 108-110 | 3 | `function getJson(url) {` |
 | `assertNoCredentialLeak` | 113-120 | 8 | `function assertNoCredentialLeak(body, label) {` |
-| `profileCalls` | 271-271 | 1 | `const profileCalls = () => upstream.calls.filter((call) => call.url.endsWith('/user')).length;` |
+| `profileCalls` | 278-278 | 1 | `const profileCalls = () => upstream.calls.filter((call) => call.url.endsWith('/user')).length;` |
+| `fetchImpl` | 295-312 | 18 | `const fetchImpl = async (url) => {` |
 
-### test/app/test-auth-status.mjs（251 行 · 3 个函数）
+### test\app\test-auth-status.mjs（251 行 · 3 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1541,14 +1590,7 @@
 | `createSandbox` | 38-60 | 23 | `function createSandbox() {` |
 | `assertNoTokenLeak` | 69-78 | 10 | `async function assertNoTokenLeak(sandbox, cfg, label) {` |
 
-### test/app/test-fallback-schema-redact.mjs（167 行 · 2 个函数）
-
-| 函数 | 行号 | 行数 | 签名 |
-|------|------|------|------|
-| `walkForSecrets` | 47-84 | 38 | `function walkForSecrets(node, value, path = [], found = []) {` |
-| `isPlainRecord` | 53-53 | 1 | `const isPlainRecord = (v) => typeof v === 'object' && v !== null && !Array.isArray(v);` |
-
-### test/app/test-http-method-gate.mjs（260 行 · 5 个函数）
+### test\app\test-http-method-gate.mjs（260 行 · 5 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1558,14 +1600,14 @@
 | `postPath` | 107-109 | 3 | `function postPath(path, body = {}) {` |
 | `snapshotTree` | 112-120 | 9 | `function snapshotTree(dir, root = dir, out = {}) {` |
 
-### test/app/test-plugin.mjs（549 行 · 2 个函数）
+### test\app\test-plugin.mjs（551 行 · 2 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
 | `makeCtx` | 34-43 | 10 | `function makeCtx(overrides = {}) {` |
 | `fileMode` | 46-48 | 3 | `function fileMode(file) {` |
 
-### test/app/test-preprocess-scope.mjs（164 行 · 4 个函数）
+### test\app\test-preprocess-scope.mjs（164 行 · 4 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1574,7 +1616,7 @@
 | `runPipeline` | 71-78 | 8 | `function runPipeline(repoPath, engineFile, over = {}) {` |
 | `withIsolatedSettings` | 83-92 | 10 | `async function withIsolatedSettings(callback) {` |
 
-### test/app/test-settings-clientid.mjs（212 行 · 6 个函数）
+### test\app\test-settings-clientid.mjs（212 行 · 6 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1585,7 +1627,7 @@
 | `postSettings` | 61-63 | 3 | `function postSettings(body) {` |
 | `getSettings` | 65-67 | 3 | `function getSettings() {` |
 
-### test/app/test-settings-persistence.mjs（243 行 · 4 个函数）
+### test\app\test-settings-persistence.mjs（243 行 · 4 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1594,20 +1636,33 @@
 | `cfgMappingKeys` | 47-243 | 197 | `function cfgMappingKeys() {` |
 | `isolatedEnv` | 64-71 | 8 | `function isolatedEnv() {` |
 
-### test/app/test-slash-commands.mjs（129 行 · 1 个函数）
+### test\app\test-settings-schema-compat.mjs（277 行 · 2 个函数）
+
+| 函数 | 行号 | 行数 | 签名 |
+|------|------|------|------|
+| `makeModernHost` | 33-55 | 23 | `function makeModernHost() {` |
+| `volatileFieldPaths` | 58-69 | 12 | `function volatileFieldPaths(node, path = [], found = []) {` |
+
+### test\app\test-settings-scope.mjs（86 行 · 1 个函数）
+
+| 函数 | 行号 | 行数 | 签名 |
+|------|------|------|------|
+| `withConfig` | 21-30 | 10 | `function withConfig(initial) {` |
+
+### test\app\test-slash-commands.mjs（129 行 · 1 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
 | `inv` | 16-18 | 3 | `function inv(cwd) {` |
 
-### test/app/test-symlink-resolution.mjs（104 行 · 2 个函数）
+### test\app\test-symlink-resolution.mjs（104 行 · 2 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
 | `buildFixture` | 25-41 | 17 | `function buildFixture() {` |
 | `runNode` | 43-45 | 3 | `function runNode(args, env) {` |
 
-### test/app/test-task-queue.mjs（208 行 · 4 个函数）
+### test\app\test-task-queue.mjs（208 行 · 4 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1616,26 +1671,26 @@
 | `wait` | 40-41 | 2 | `function wait(ms) { return new Promise((r) => setTimeout(r, ms)); }` |
 | `mockJobs` | 43-61 | 19 | `function mockJobs() {` |
 
-### test/app/test-tools-e2e.mjs（67 行 · 1 个函数）
+### test\app\test-tools-e2e.mjs（67 行 · 1 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
 | `makeRepo` | 26-32 | 7 | `function makeRepo(name) {` |
 
-### test/app/test-workspace-paths.mjs（139 行 · 2 个函数）
+### test\app\test-workspace-paths.mjs（139 行 · 2 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
 | `mod` | 28-28 | 1 | `const mod = () => import('../../lib/core/workspace-paths.js');` |
 | `h` | 29-29 | 1 | `const h = () => import('../../lib/app/handlers/workspace-paths.js');` |
 
-### test/git/test-account-ssh.mjs（149 行 · 1 个函数）
+### test\git\test-account-ssh.mjs（149 行 · 1 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
 | `isolatedEnv` | 17-24 | 8 | `function isolatedEnv() {` |
 
-### test/git/test-auth-device.mjs（359 行 · 3 个函数）
+### test\git\test-auth-device.mjs（359 行 · 3 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1643,7 +1698,7 @@
 | `createTestClock` | 65-76 | 12 | `function createTestClock(startEpochMs = 1_700_000_000_000) {` |
 | `makeSession` | 80-82 | 3 | `function makeSession(clock, fake, over = {}) {` |
 
-### test/git/test-ci-wait.mjs（99 行 · 4 个函数）
+### test\git\test-ci-wait.mjs（99 行 · 4 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1652,7 +1707,7 @@
 | `noSleep` | 50-51 | 2 | `const noSleep = async () => {};` |
 | `fakeNow` | 52-52 | 1 | `const fakeNow = () => clock;` |
 
-### test/git/test-cifs-init.mjs（158 行 · 3 个函数）
+### test\git\test-cifs-init.mjs（158 行 · 3 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1660,7 +1715,7 @@
 | `readGlobalSafeDirs` | 49-55 | 7 | `const readGlobalSafeDirs = () => {` |
 | `gitOk` | 57-59 | 3 | `const gitOk = (dir, args) => {` |
 
-### test/git/test-clone-concurrency.mjs（459 行 · 3 个函数）
+### test\git\test-clone-concurrency.mjs（459 行 · 3 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1668,7 +1723,7 @@
 | `writer` | 135-141 | 7 | `const writer = (async () => {` |
 | `call` | 436-436 | 1 | `const call = async (body) => (await handleHttp(` |
 
-### test/git/test-clone-history.mjs（328 行 · 5 个函数）
+### test\git\test-clone-history.mjs（328 行 · 5 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1678,7 +1733,7 @@
 | `runGit` | 184-190 | 7 | `const runGit = (args) => {` |
 | `read` | 294-294 | 1 | `const read = (rel) => readFileSync(join(ROOT, rel), 'utf8');` |
 
-### test/git/test-clone-mirror.mjs（316 行 · 9 个函数）
+### test\git\test-clone-mirror.mjs（316 行 · 9 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1692,7 +1747,7 @@
 | `walk` | 198-203 | 6 | `function walk(node, out = []) {` |
 | `renderPreview` | 206-316 | 111 | `function renderPreview(handlers = {}) {` |
 
-### test/git/test-clone-replay.mjs（506 行 · 5 个函数）
+### test\git\test-clone-replay.mjs（506 行 · 5 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1702,14 +1757,14 @@
 | `stubFetch` | 417-427 | 11 | `function stubFetch() {` |
 | `blobSha` | 430-435 | 6 | `function blobSha(content, size) {` |
 
-### test/git/test-filemode.mjs（110 行 · 2 个函数）
+### test\git\test-filemode.mjs（110 行 · 2 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
 | `makeRepo` | 18-27 | 10 | `function makeRepo(prefix) {` |
 | `prevGlobal` | 90-94 | 5 | `const prevGlobal = (() => {` |
 
-### test/git/test-git-core.mjs（606 行 · 10 个函数）
+### test\git\test-git-core.mjs（606 行 · 10 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1724,14 +1779,14 @@
 | `withRepo` | 437-441 | 5 | `function withRepo(fn) {` |
 | `runFetchCase` | 555-570 | 16 | `async function runFetchCase(streamResult) {` |
 
-### test/git/test-git-identity.mjs（123 行 · 2 个函数）
+### test\git\test-git-identity.mjs（123 行 · 2 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
 | `makeRepo` | 31-35 | 5 | `function makeRepo() {` |
 | `repoConfig` | 38-40 | 3 | `function repoConfig(dir, key) {` |
 
-### test/git/test-git.mjs（865 行 · 3 个函数）
+### test\git\test-git.mjs（865 行 · 3 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1739,20 +1794,26 @@
 | `gitBlobSha` | 87-90 | 4 | `function gitBlobSha(content) {` |
 | `mockRawRoutes` | 97-107 | 11 | `function mockRawRoutes(files) {` |
 
-### test/git/test-index-jsonl.mjs（135 行 · 1 个函数）
+### test\git\test-github-ip.mjs（131 行 · 1 个函数）
+
+| 函数 | 行号 | 行数 | 签名 |
+|------|------|------|------|
+| `seed` | 25-27 | 3 | `const seed = (candidates) => {` |
+
+### test\git\test-index-jsonl.mjs（135 行 · 1 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
 | `sampleIndex` | 26-135 | 110 | `function sampleIndex() {` |
 
-### test/git/test-init-compat.mjs（118 行 · 2 个函数）
+### test\git\test-init-compat.mjs（118 行 · 2 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
 | `tmpRepo` | 31-35 | 5 | `function tmpRepo() {` |
 | `git` | 38-40 | 3 | `function git(dir, args) {` |
 
-### test/git/test-mirror.mjs（299 行 · 3 个函数）
+### test\git\test-mirror.mjs（299 行 · 3 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1760,13 +1821,13 @@
 | `withEnv` | 79-87 | 9 | `const withEnv = (v, fn) => {` |
 | `withStateFile` | 169-183 | 15 | `function withStateFile(fn) {` |
 
-### test/git/test-multi-remote.mjs（47 行 · 1 个函数）
+### test\git\test-multi-remote.mjs（47 行 · 1 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
 | `makeRepo` | 12-21 | 10 | `function makeRepo() {` |
 
-### test/git/test-npm-install.mjs（416 行 · 3 个函数）
+### test\git\test-npm-install.mjs（416 行 · 3 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1774,7 +1835,7 @@
 | `withRegistry` | 116-119 | 4 | `async function withRegistry(fn) {` |
 | `makePackage` | 364-382 | 19 | `function makePackage({ name, version = '1.0.0', main, bin, binBody }) {` |
 
-### test/git/test-npm-publish.mjs（381 行 · 4 个函数）
+### test\git\test-npm-publish.mjs（381 行 · 4 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1783,13 +1844,21 @@
 | `hoursAgo` | 175-175 | 1 | `const hoursAgo = (h) => new Date(now - h * 3600 * 1000).toISOString();` |
 | `doc` | 177-186 | 10 | `function doc({ versions = ['1.0.0'], tags = { latest: '1.0.0' }, ageHours = 10 } = {}) {` |
 
-### test/git/test-persist-credentials.mjs（93 行 · 1 个函数）
+### test\git\test-persist-credentials.mjs（93 行 · 1 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
 | `withIsolatedDshHome` | 19-30 | 12 | `function withIsolatedDshHome(fn) {` |
 
-### test/git/test-pre-commit-engine.mjs（861 行 · 8 个函数）
+### test\git\test-post-push.mjs（142 行 · 3 个函数）
+
+| 函数 | 行号 | 行数 | 签名 |
+|------|------|------|------|
+| `makeFetch` | 16-25 | 10 | `function makeFetch(sequence) {` |
+| `impl` | 19-22 | 4 | `const impl = async (path, options) => {` |
+| `makeRepoDir` | 33-39 | 7 | `function makeRepoDir(name = 'dsh-probe') {` |
+
+### test\git\test-pre-commit-engine.mjs（861 行 · 8 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1802,13 +1871,13 @@
 | `makeTempRepo` | 573-582 | 10 | `function makeTempRepo(prefix) {` |
 | `writeEnvProbeEngine` | 650-669 | 20 | `function writeEnvProbeEngine(dir, logPath) {` |
 
-### test/git/test-push.mjs（321 行 · 1 个函数）
+### test\git\test-push.mjs（322 行 · 1 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
 | `tempRepo` | 150-160 | 11 | `function tempRepo() {` |
 
-### test/git/test-remote-resolve.mjs（128 行 · 3 个函数）
+### test\git\test-remote-resolve.mjs（134 行 · 3 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1816,7 +1885,7 @@
 | `addRemote` | 30-32 | 3 | `function addRemote(dir, name, url) {` |
 | `getUrl` | 33-39 | 7 | `function getUrl(dir, name) {` |
 
-### test/git/test-repo-list.mjs（592 行 · 4 个函数）
+### test\git\test-repo-list.mjs（592 行 · 4 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1825,13 +1894,19 @@
 | `pick` | 504-504 | 1 | `const pick = (push) => String(push?.commitSha \|\| '').slice(0, 40) \|\| localHead;` |
 | `sandboxAsync` | 534-546 | 13 | `async function sandboxAsync(fn) {` |
 
-### test/git/test-repos-live-budget.mjs（116 行 · 1 个函数）
+### test\git\test-repos-live-budget.mjs（116 行 · 1 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
 | `readMs` | 61-65 | 5 | `const readMs = (name) => {` |
 
-### test/helpers/merge-tests.mjs（263 行 · 7 个函数）
+### test\git\test-tag.mjs（139 行 · 1 个函数）
+
+| 函数 | 行号 | 行数 | 签名 |
+|------|------|------|------|
+| `makeRepo` | 21-30 | 10 | `function makeRepo() {` |
+
+### test\helpers\merge-tests.mjs（263 行 · 7 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1843,7 +1918,7 @@
 | `mergeGroup` | 147-224 | 78 | `export function mergeGroup(dir, { out, members }) {` |
 | `runTestFile` | 227-236 | 10 | `export function runTestFile(absPath) {` |
 
-### test/helpers/test-cache.mjs（231 行 · 9 个函数）
+### test\helpers\test-cache.mjs（231 行 · 9 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1857,7 +1932,7 @@
 | `saveTestCache` | 186-199 | 14 | `export function saveTestCache(root, cache) {` |
 | `planTestRun` | 208-230 | 23 | `export function planTestRun(files, cache, exists = existsSync) {` |
 
-### test/helpers/test-scan.mjs（123 行 · 6 个函数）
+### test\helpers\test-scan.mjs（123 行 · 6 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1868,7 +1943,7 @@
 | `sideOf` | 114-117 | 4 | `export function sideOf(testDir, absPath) {` |
 | `isDirectory` | 120-122 | 3 | `export function isDirectory(dirPath) {` |
 
-### test/helpers/tmp-dir.mjs（117 行 · 6 个函数）
+### test\helpers\tmp-dir.mjs（117 行 · 6 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1879,14 +1954,14 @@
 | `tempRepo` | 79-85 | 7 | `export function tempRepo(label = 'repo', { t = null, name = '', email = '' } = {}) {` |
 | `sweepStaleTempDirs` | 93-116 | 24 | `export function sweepStaleTempDirs({ maxAgeMs = 60 * 60 * 1000, log = null } = {}) {` |
 
-### test/run-tests.mjs（201 行 · 2 个函数）
+### test\run-tests.mjs（201 行 · 2 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
 | `runBatch` | 118-150 | 33 | `function runBatch(files) {` |
 | `emit` | 134-145 | 12 | `const emit = (chunk) => {` |
 
-### test/tool/test-cli.mjs（1020 行 · 9 个函数）
+### test\tool\test-cli.mjs（1020 行 · 9 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
@@ -1900,19 +1975,19 @@
 | `req` | 902-921 | 20 | `const req = (name) => {` |
 | `req` | 970-988 | 19 | `const req = (name) => {` |
 
-### test/tool/test-npm-tab-render.mjs（95 行 · 1 个函数）
+### test\tool\test-npm-tab-render.mjs（95 行 · 1 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
 | `read` | 19-19 | 1 | `const read = (p) => readFileSync(join(ROOT, p), 'utf8');` |
 
-### test/tool/test-picker-layout.mjs（111 行 · 1 个函数）
+### test\tool\test-picker-layout.mjs（111 行 · 1 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|
 | `ruleBody` | 35-36 | 2 | `function ruleBody(cls) {` |
 
-### test/tool/test-scan-and-cache.mjs（339 行 · 5 个函数）
+### test\tool\test-scan-and-cache.mjs（339 行 · 5 个函数）
 
 | 函数 | 行号 | 行数 | 签名 |
 |------|------|------|------|

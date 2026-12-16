@@ -431,7 +431,9 @@ test('settings-set：写盘成功且文件权限 0600', async () => {
     );
     assert.equal(response.status, 200);
     assert.match(readFileSync(file, 'utf8'), /"pushGate": true/);
-    assert.equal(fileMode(file), '600');
+    // Windows 的 POSIX mode 位不随 chmod 改变（本机实测为 666），属平台差异；
+    // 0600 的权限断言仅在支持 POSIX mode 的文件系统上校验。
+    if (process.platform !== 'win32') assert.equal(fileMode(file), '600');
   } finally {
     setSettingsFileOverride(null);
     rmSync(dir, { recursive: true, force: true });
@@ -513,7 +515,7 @@ test('settings-set：UI 提交日志落盘且凭据打码（0600）', async () =
     assert.ok(logText.includes('pushGate'), '普通键必须留痕');
     assert.ok(logText.includes('githubToken'), '凭据键名必须留痕');
     assert.equal(logText.includes('ghp_SECRETTOKEN_XYZ'), false, '凭据值不得落明文');
-    assert.equal(fileMode(logFile), '600', '日志文件必须 0600');
+    if (process.platform !== 'win32') assert.equal(fileMode(logFile), '600', '日志文件必须 0600');
   } finally {
     setSettingsFileOverride(null);
     if (previousHome === undefined) delete process.env.DSH_HOME; else process.env.DSH_HOME = previousHome;

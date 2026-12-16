@@ -2,17 +2,17 @@
 
 DSH 的 **git 提交推送插件**：提交、推送、克隆、账号校验、仓库扫描与 npm 发布，一个工具搞定。
 
-> **Windows 维护 fork `3.2.4-local.1`**：基于官方 `3.2.4`（`140a949`），修复了 Windows 上 npm CLI 的启动方式、维护版版本号漂移与 Windows 仓库根路径规范化。源码与已构建客户端在 [www1223990/dsh-git-push-local](https://github.com/www1223990/dsh-git-push-local)；本机仍以本地目录链接安装，不会自动跟随官方升级。其他智能体/机器的安装方法、验证与以后切回官方版的步骤见 [LOCAL-FORK.md](./LOCAL-FORK.md)。
+> **Windows 维护 fork `3.2.4-local.2`**：基于官方 `3.2.4`（`140a949`），修复了 Windows 上 npm CLI 的启动方式、维护版版本号漂移与 Windows 仓库根路径规范化，并紧急修复 DSH `0.3.0-rc.2` 设置接口不兼容导致的启动崩溃。源码与已构建客户端在 [www1223990/dsh-git-push-local](https://github.com/www1223990/dsh-git-push-local)；本机仍以本地目录链接安装，不会自动跟随官方升级。其他智能体/机器的安装方法、验证与以后切回官方版的步骤见 [LOCAL-FORK.md](./LOCAL-FORK.md)。
 
 ## 让其他智能体安装
 
-把仓库地址（推荐固定到完整提交）交给有 `plugin_manager` 工具的 DSH 智能体，或粘贴到 DSH 的插件安装入口。若该 profile 已装官方 `dsh-git-push`，先移除它，再调用 `install_bundle`：
+把仓库地址（推荐固定到发布标签或完整提交）交给有 `plugin_manager` 工具的 DSH 智能体，或粘贴到 DSH 的插件安装入口。若该 profile 已装官方 `dsh-git-push`，先移除它，再调用 `install_bundle`：
 
 ```text
-target: https://github.com/www1223990/dsh-git-push-local.git#69678934370948ef7696e90ccdb7a31046373a08
+target: https://github.com/www1223990/dsh-git-push-local.git#v3.2.4-local.2
 ```
 
-`main` 分支可以用于跟踪最新提交，但提交哈希可复现且可被 DSH 识别为可更新的 Git 源。仓库已包含运行所需的源码、依赖锁文件和 `lib/client.js`，不依赖安装时构建脚本；GitHub/npm 凭据不随仓库分发，新机器仍需配置自己的凭据。详见 [LOCAL-FORK.md](./LOCAL-FORK.md)。
+`main` 分支可以跟踪最新提交；发布标签 `v3.2.4-local.2` 与提交哈希都可复现。仓库已包含运行所需的源码、依赖锁文件和 `lib/client.js`，不依赖安装时构建脚本；GitHub/npm 凭据不随仓库分发，新机器仍需配置自己的凭据。详见 [LOCAL-FORK.md](./LOCAL-FORK.md)。
 
 提交前可选跑「预处理门禁」：本插件只负责"跑一个命令、按退出码决定放行还是拦截"，
 检查内容由可插拔的 provider 决定（审计由独立包 `audit-sluice` 提供）。

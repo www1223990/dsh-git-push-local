@@ -33,12 +33,14 @@ test('redactConfig：密钥位删除、派生布尔位、不改原对象', () =>
 });
 
 test('SECRET_CONFIG_FIELDS 与 schema 的 role(secret) 对得上（防两处漂移）', () => {
-  // schemastery 的字段元信息经 toJSON().refs 暴露（Config.dict 不存在）——
-  //   DSH 的 redactSecrets 读的正是这份 meta.role。
-  const refs = (Config.toJSON ? Config.toJSON().refs : []) || [];
-  const byRole = refs
-    .filter((r) => r && r.meta && r.meta.role === 'secret')
-    .map((r) => r.key)
+  // 真实 schemastery 的 toJSON().refs 是按 uid 索引的节点图，不是字段数组。
+  // 顶层字段名在 refs[uid].dict 里，每个值是子节点 uid；secret 元信息在子节点 meta.role。
+  // DSH 的 redactSecrets 读的正是这份 meta.role。
+  const json = Config.toJSON();
+  const topFields = json.refs?.[json.uid]?.dict ?? {};
+  const byRole = Object.entries(topFields)
+    .filter(([, uid]) => json.refs?.[uid]?.meta?.role === 'secret')
+    .map(([key]) => key)
     .sort();
   assert.deepEqual(byRole, [...SECRET_CONFIG_FIELDS].sort(),
     `schema 声明为 secret 的字段(${byRole})应与 SECRET_CONFIG_FIELDS(${SECRET_CONFIG_FIELDS})一致`);
