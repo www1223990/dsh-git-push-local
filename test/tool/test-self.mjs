@@ -21,8 +21,8 @@ test('VERSION：lib/self 与 package.json 一致（版本漂移拦截）', () =>
   assert.equal(VERSION, packageJson.version, `lib/self=${VERSION} vs package.json=${packageJson.version} 不一致`);
 });
 
-test('VERSION：像语义化版本号', () => {
-  assert.match(VERSION, /^\d+\.\d+\.\d+$/);
+test('VERSION：像语义化版本号（允许预发布标识）', () => {
+  assert.match(VERSION, /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/);
 });
 
 test('versionInfo：一致通过', () => {

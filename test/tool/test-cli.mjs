@@ -340,7 +340,7 @@ import { promisify } from 'node:util';
       assert.equal(outputs[index].code, 0, `${SIDES[index]} version 应成功`);
       assert.match(outputs[index].out, new RegExp(`${SIDES[index]} v${VERSION}`), `${SIDES[index]} version 输出异常：${outputs[index].out}`);
     }
-    const versions = outputs.map((item) => (item.out.match(/v\d+\.\d+\.\d+/) || [])[0]);
+    const versions = outputs.map((item) => (item.out.match(/v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?/) || [])[0]);
     assert.deepEqual([...new Set(versions)], [`v${VERSION}`], `三入口版本不一致：${versions.join(' / ')}`);
   });
 

@@ -11,7 +11,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync } from 'node:fs';
+import { mkdtempSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 
@@ -118,10 +118,16 @@ test('非 GitHub remote（内网 gitlab）不参与判定', () => {
 
 test('本仓库实况：解析应命中既有 remote（ssh 形态 keep / https 形态修复）', () => {
   const root = join(import.meta.dirname, '..', '..');
-  const r = resolveGithubRemote({ repoPath: root, owner: OWNER, repo: REPO });
+  // fork/镜像后 package.json 的 repository 可能指向上游以外的新仓库；
+  //   本测试验证解析器对「本仓库真实归属」的行为，不能再拿上游样例常量当期望。
+  const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
+  const target = parseGithubUrl(String(pkg.repository?.url || '').replace(/^git\+/, ''));
+  assert.ok(target, `package.json repository.url 应能解析为 GitHub 仓库：${pkg.repository?.url}`);
+  const expectedSsh = ssh443Url(target.owner, target.repo);
+  const r = resolveGithubRemote({ repoPath: root, owner: target.owner, repo: target.repo });
   assert.equal(r.ok, true, JSON.stringify(r.reasons));
   // 本地 remote 已是 ssh:443 → keep；CI checkout 默认 https → 应修复为 ssh:443（fixed）。
   //   两种都是正确行为，不能硬断言 keep（否则换环境即失败）。
   assert.ok(r.action === 'keep' || r.action === 'fixed', `应 keep 或 fixed（实得 ${r.action}：${r.reasons.join('；')}）`);
-  assert.equal(r.url, SSH443);
+  assert.equal(r.url, expectedSsh);
 });
