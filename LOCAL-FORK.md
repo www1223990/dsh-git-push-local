@@ -9,9 +9,9 @@
 
 Windows 上原版通过 `spawnSync('npm.cmd', ...)` 启动 npm，桌面宿主可能报 `EINVAL` 或找不到 `npm`，于是插件误显示“配置失败”。实际上 npm 凭据是正常的。
 
-本 fork 只改了 npm 的启动方式：先用配套的 `node.exe` 直接运行 `npm-cli.js`，找不到配套 Node 时再使用宿主可执行文件的 Node 模式。npm 的包、命令、token 存储位置和界面都没有改变。功能改动集中在 `lib/npm/registry.js`，并附带了回归测试。
+主要修复是 npm 的启动方式：先用配套的 `node.exe` 直接运行 `npm-cli.js`，找不到配套 Node 时再使用宿主可执行文件的 Node 模式。npm 的包、命令、token 存储位置和界面都没有改变，修复集中在 `lib/npm/registry.js`，并附带了回归测试。
 
-为了让 Git 安装不需要执行依赖构建脚本，这个 fork 还做了两项分发调整：把已构建的 `lib/client.js` 纳入仓库，并移除 `package.json` 的 `prepare` / `prepack` 生命周期脚本（`npm run build:client` 仍保留，改客户端分片后要手动运行并提交产物）。`lib/npm/registry.js` 的 Windows 修复与上述几项是本 fork 相对官方 `3.2.4` 的全部变化。
+此外同步了维护版自身的版本声明（`lib/self/index.js`），并让克隆防护返回的 git 仓库根路径在 Windows 上统一为原生分隔符（`lib/git/clone.js`）；版本/路径相关的测试也改为接受预发布版本并读取本仓库实际的 `repository.url`，不再写死上游仓库。为了让 Git 安装不需要执行依赖构建脚本，这个 fork 还做了两项分发调整：把已构建的 `lib/client.js` 纳入仓库，并移除 `package.json` 的 `prepare` / `prepack` 生命周期脚本（`npm run build:client` 仍保留，改客户端分片后要手动运行并提交产物）。以上是本 fork 相对官方 `3.2.4` 的全部变化。
 
 ## 谁可以直接用
 
@@ -25,15 +25,15 @@ Windows 上原版通过 `spawnSync('npm.cmd', ...)` 启动 npm，桌面宿主可
 最省事的做法是直接把下面的话交给另一个 DSH 智能体：
 
 > 请先移除已有的 `dsh-git-push` bundle，再用 `plugin_manager` 的 `install_bundle` 安装下面这个 Git 目标，并确认结果来自 Git 仓库、版本为 `3.2.4-local.1`：
-> `https://github.com/www1223990/dsh-git-push-local.git#22f1b45e7c7b6f26dae72f6d6b7b2cfcad7b545f`
+> `https://github.com/www1223990/dsh-git-push-local.git#69678934370948ef7696e90ccdb7a31046373a08`
 
 `<提交哈希>` 可在仓库页 Commits 看到，也可以在任一克隆里运行 `git rev-parse HEAD`。固定完整 40 位哈希可复现，DSH 也会把它标记为可更新的 Git 源；想直接跟最新 `main` 可以把 `#<提交哈希>` 换成 `#main`，但每次安装到的内容可能变化。手动安装入口位置取决于 DSH 版本：支持时可在插件页粘贴同一个 Git 地址，或让智能体调用 `plugin_manager` / `install_bundle`（参数名 `target`）。
 
 安装后建议做三步确认：
 
 1. `plugin_manager` 的 `list_plugins` / `list_bundles` 能看到 `dsh-git-push`，版本 `3.2.4-local.1`，依赖来源是 Git 地址而不是 registry 官方包。
-2. 如果新机器已经配置 GitHub/npm 凭据，可让智能体调用 `git_api` 的 `npm-check`；应返回 `ok: true` 和正确的 npm 用户名。没有配置时先按 DSH 的账号设置授权，这不影响插件安装本身。
-3. 实际调用一次 `git_api` 的 `npm-check`：Windows 上不应再出现 npm 启动的 `EINVAL`。如果此时返回的是未登录而不是启动失败，说明修复已生效，只差在该机器上配置凭据。
+2. 实际调用一次 `git_api` 的 `npm-check`：Windows 上不应再出现 npm 启动的 `EINVAL`。如果已配置 npm 凭据，应返回 `ok: true` 和正确的 npm 用户名；如果没有配置，返回未登录也说明启动修复已经生效，只差按 DSH 的账号设置授权（不影响插件安装本身）。
+3. 调用 `git_scan` 确认工具已正常注册；提交、推送与 npm 发布再使用该机器自己的 GitHub/npm 凭据。
 
 > 仓库是公开的，所以其他机器/匿名智能体拉代码不需要你的 GitHub token；但 GitHub/npm 凭据不会、也不应该提交进仓库。`audit-sluice` 仍是可选依赖，装不上时只会缺少审计增强，不影响 Git 提交/推送和 Windows npm 修复。
 
