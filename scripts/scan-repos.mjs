@@ -19,7 +19,7 @@
  */
 import { readFileSync, writeFileSync, renameSync, mkdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 // 以脚本位置解析仓库根：<repo>/scripts/ → <repo>
 const __dir = dirname(fileURLToPath(import.meta.url));
@@ -33,7 +33,6 @@ function arg(name, def) {
 }
 
 function liveFile(wr) { return join(cfgDir(wr), 'scan-live.json'); }
-function indexFile(wr) { return join(cfgDir(wr), 'dsh-repo-index.json'); }
 function cfgDir(wr) { return credentialsDir({ workspaceRoot: wr || REPO_ROOT }); }
 /** 原子写临时文件路径（目标文件 + pid 后缀，写完 rename 到位）。 */
 function tmpPathOf(p) { return `${p}.${process.pid}.tmp`; }
@@ -43,6 +42,8 @@ let scanRepos = null;
 let parseGithubOwnerRepo = null;
 let readAccountStatus = null;
 let buildRepoListEntry = null;
+let readIndexFile = null;
+let writeIndexFile = null;
 
 async function main() {
   const root = arg('--root', '');
@@ -52,12 +53,15 @@ async function main() {
   if (!root) { console.error('缺 --root（扫描根路径）'); process.exit(2); }
 
   // 顶层懒加载（独立进程 ESM，仅需的模块）
-  ({ credentialsDir } = await import(`${REPO_ROOT}/lib/git/credentials.js`));
-  ({ scanRepos } = await import(`${REPO_ROOT}/lib/git/repos.js`));
-  ({ parseGithubOwnerRepo } = await import(`${REPO_ROOT}/lib/git/api.js`));
+  // Windows 盘符路径不是合法的 ESM URL；统一转成 file:// 后再动态 import。
+  const loadLocal = (rel) => import(pathToFileURL(join(REPO_ROOT, rel)).href);
+  ({ credentialsDir } = await loadLocal('lib/git/credentials.js'));
+  ({ scanRepos } = await loadLocal('lib/git/repos.js'));
+  ({ parseGithubOwnerRepo } = await loadLocal('lib/git/api.js'));
+  ({ readIndexFile, writeIndexFile } = await loadLocal('lib/git/index-format.js'));
   // 可选模块：account-status 缺失或加载失败时，退化为「不做离线 owner 推断」
   //   （下面的 if (readAccountStatus) 已兜底），不影响扫描主流程。
-  try { ({ readAccountStatus } = await import(`${REPO_ROOT}/lib/git/account-status.js`)); } catch { /* 降级：缺该模块只影响 owner 推断，主流程继续 */ }
+  try { ({ readAccountStatus } = await loadLocal('lib/git/account-status.js')); } catch { /* 降级：缺该模块只影响 owner 推断，主流程继续 */ }
 
   // 离线段 owner：优先账号 json 快照（不联网）；无则参数/默认
   let scanOwner = owner;
@@ -107,9 +111,9 @@ async function main() {
 
 /** 剔除索引中「owner 一致但本轮未扫到」的条目，返回被移除的仓库名（保证索引=扫描结果）。 */
 function pruneIndex({ workspaceRoot, owner, scanned }) {
-  const p = indexFile(workspaceRoot);
+  const dir = cfgDir(workspaceRoot);
   let doc = null;
-  try { if (existsSync(p)) doc = JSON.parse(readFileSync(p, 'utf8')); } catch { return []; }
+  try { doc = readIndexFile(dir).index; } catch { return []; }
   if (!doc || !Array.isArray(doc.repos)) return [];
   const removed = [];
   const kept = doc.repos.filter((r) => {
@@ -125,10 +129,8 @@ function pruneIndex({ workspaceRoot, owner, scanned }) {
   if (!removed.length) return [];
   doc.repos = kept;
   doc.generatedAt = new Date().toISOString();
-  const dir = dirname(p); mkdirSync(dir, { recursive: true });
-  const tmpPath = tmpPathOf(p);
-  writeFileSync(tmpPath, JSON.stringify(doc, null, 2) + '\n', 'utf8');
-  renameSync(tmpPath, p);
+  mkdirSync(dir, { recursive: true });
+  writeIndexFile(dir, doc);
   return removed;
 }
 
@@ -148,19 +150,17 @@ function pushLive({ workspaceRoot, found, done }) {
 
 /** 把单条仓库 entry 追加进 dsh-repo-index.json（读-改-写，不覆盖其他）。 */
 function appendIndexEntry({ workspaceRoot, entry, owner }) {
-  const p = indexFile(workspaceRoot);
   let doc = null;
-  try { if (existsSync(p)) doc = JSON.parse(readFileSync(p, 'utf8')); } catch { /* 忽略 */ }
+  const dir = cfgDir(workspaceRoot);
+  try { doc = readIndexFile(dir).index; } catch { /* 忽略 */ }
   if (!doc || !Array.isArray(doc.repos)) {
     doc = { name: 'dsh-repo-index', description: '', version: 1, generatedAt: new Date().toISOString(), owner: owner || '', repos: [], localOnly: [] };
   }
   const i = doc.repos.findIndex((r) => r && r.name === entry.name);
   if (i >= 0) doc.repos[i] = entry; else doc.repos.push(entry);
   doc.generatedAt = new Date().toISOString();
-  const dir = dirname(p); mkdirSync(dir, { recursive: true });
-  const tmpPath = tmpPathOf(p);
-  writeFileSync(tmpPath, JSON.stringify(doc, null, 2) + '\n', 'utf8');
-  renameSync(tmpPath, p);
+  mkdirSync(dir, { recursive: true });
+  writeIndexFile(dir, doc);
 }
 
 main().catch((e) => {
