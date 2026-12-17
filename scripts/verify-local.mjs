@@ -10,7 +10,7 @@ import { resolveNpmBin, runNpm } from '../lib/npm/registry.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
-const expected = '3.2.4-local.4';
+const expected = '3.2.4-local.5';
 if (pkg.name !== 'dsh-git-push' || pkg.version !== expected) {
   console.error(`FAIL 包身份不符合预期：${pkg.name}@${pkg.version}（应为 dsh-git-push@${expected}）`);
   process.exit(1);

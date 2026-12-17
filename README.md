@@ -2,17 +2,17 @@
 
 DSH 的 **git 提交推送插件**：提交、推送、克隆、账号校验、仓库扫描与 npm 发布，一个工具搞定。
 
-> **Windows 维护 fork `3.2.4-local.4`**：基于官方 `3.2.4`（`140a949`），修复了 Windows 上 npm CLI 的启动方式、维护版版本号漂移与 Windows 仓库根路径规范化，修复 DSH `0.3.0-rc.2` 设置接口不兼容导致的启动崩溃，并新增 DSH 升级前兼容性自检与诊断状态文件。`local.4` 适配 DSH `0.3.0-rc.3`：修复本地仓库列表一直加载、Electron 宿主扫描失败、旧版索引格式导致扫描结果为 0，以及 Windows 仓库路径在索引回查时匹配不到的问题。源码与已构建客户端在 [www1223990/dsh-git-push-local](https://github.com/www1223990/dsh-git-push-local)；本机仍以本地目录链接安装，不会自动跟随官方升级。其他智能体/机器的安装方法、验证与以后切回官方版的步骤见 [LOCAL-FORK.md](./LOCAL-FORK.md)。
+> **Windows 维护 fork `3.2.4-local.5`**：基于官方 `3.2.4`（`140a949`），修复了 Windows 上 npm CLI 的启动方式、维护版版本号漂移与 Windows 仓库根路径规范化，修复 DSH `0.3.0-rc.2` 设置接口不兼容导致的启动崩溃，并新增 DSH 升级前兼容性自检与诊断状态文件。`local.4` 适配 DSH `0.3.0-rc.3`：修复本地仓库列表一直加载、Electron 宿主扫描失败、旧版索引格式导致扫描结果为 0，以及 Windows 仓库路径在索引回查时匹配不到的问题。`local.5` 修复 npm 别名发布包的安装身份：暂存发布副本把 `package.json` 与 `cordis.patch.yml` 的包名同步为 `dsh-git-push-local`，同时保持代码与工具 ID 为 `dsh-git-push`；npm CLI 缺失或安装不完整时返回可诊断的 `npm-missing` / `npm-incomplete` 提示。源码与已构建客户端在 [www1223990/dsh-git-push-local](https://github.com/www1223990/dsh-git-push-local)；本机仍以本地目录链接安装，不会自动跟随官方升级。其他智能体/机器的安装方法、验证与以后切回官方版的步骤见 [LOCAL-FORK.md](./LOCAL-FORK.md)。
 
 ## 让其他智能体安装
 
 把仓库地址（推荐固定到发布标签或完整提交）交给有 `plugin_manager` 工具的 DSH 智能体，或粘贴到 DSH 的插件安装入口。若该 profile 已装官方 `dsh-git-push`，先移除它，再调用 `install_bundle`：
 
 ```text
-target: https://github.com/www1223990/dsh-git-push-local.git#v3.2.4-local.4
+target: https://github.com/www1223990/dsh-git-push-local.git#v3.2.4-local.5
 ```
 
-`main` 分支可以跟踪最新提交；发布标签 `v3.2.4-local.4` 与提交哈希都可复现。仓库已包含运行所需的源码、依赖锁文件和 `lib/client.js`，不依赖安装时构建脚本；GitHub/npm 凭据不随仓库分发，新机器仍需配置自己的凭据。详见 [LOCAL-FORK.md](./LOCAL-FORK.md)。
+`main` 分支可以跟踪最新提交；发布标签 `v3.2.4-local.5` 与提交哈希都可复现。仓库已包含运行所需的源码、依赖锁文件和 `lib/client.js`，不依赖安装时构建脚本；GitHub/npm 凭据不随仓库分发，新机器仍需配置自己的凭据。维护版也发布为 npm registry 别名包 `dsh-git-push-local@3.2.4-local.5`；发布副本只把包名同步为别名，源码与工具名仍为 `dsh-git-push`。详见 [LOCAL-FORK.md](./LOCAL-FORK.md)。
 
 ## DSH 升级前兼容性自检
 
@@ -140,7 +140,9 @@ curl -X POST "http://<本机IP>:<端口>/api/git-push/settings-set" \
 
 | 宿主 | 运行时 | 平台 |
 |---|---|---|
-| DSH >=0.1.6-0 <0.3.0-0 | Node >= 18.0.0 | 无限制 |
+| DSH `0.3.0-rc.2` / `0.3.0-rc.3`（本维护版验证基线） | Node >= 18.0.0，且 npm 发布功能需要完整 npm CLI | Windows（当前维护重点）；其他平台沿用上游行为 |
+
+> npm 发布功能需要机器上存在完整的 npm CLI（包含 `npm-cli.js`；仅装 pnpm 不等于安装 npm）。插件优先使用与 Node 配套的 npm，也可用环境变量 `NPM_BIN` 指向 `npm-cli.js`；缺失或安装不完整时会明确提示安装 Node.js LTS 并重开 DSH。
 
 ## 用法
 

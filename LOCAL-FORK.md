@@ -1,6 +1,6 @@
 # dsh-git-push Windows 维护版
 
-当前版本：`3.2.4-local.4`。
+当前版本：`3.2.4-local.5`。
 上游基线：`dsh-git-push@3.2.4`，GitHub `EIGHTfs/dsh-git-push` 的 `master`（`140a9493e4f703071e7825f55d25ec917aaff1c7`）。  
 公开仓库：<https://github.com/www1223990/dsh-git-push-local>。  
 本机工作目录：`D:\dsh-home\dsh-git-push-local`。
@@ -17,6 +17,8 @@ Windows 上原版通过 `spawnSync('npm.cmd', ...)` 启动 npm，桌面宿主可
 
 `3.2.4-local.4` 修复 DSH `0.3.0-rc.3` 下本地仓库面板的回归：首次进入本地页会主动加载列表，不再一直停在“正在读取本地仓库列表”；Electron 宿主启动扫描子进程时显式启用 Node 模式，启动失败或非零退出会如实报错，不再误报扫描完成；扫描脚本改用统一的 JSONL 索引读写与文件 URL 动态导入，避免写出旧格式后界面读到 0 个仓库；Windows 完整路径优先匹配，盘符大小写与分隔符不再让索引误退回同名仓库。设置页、GitHub 凭据检测、云端仓库列表与本地扫描均在 rc.3 真机验证。
 
+`3.2.4-local.5` 修复 npm 别名发布包的安装身份与缺 npm CLI 的诊断：仓库源码的包名仍是 `dsh-git-push`，但正式发布到 registry 的暂存副本会把 `package.json`、`bin` 路径与 `cordis.patch.yml` 的包名同步为 `dsh-git-push-local`，避免别名包安装后因内部名称不一致而再次失败，工具 ID 与运行逻辑保持 `dsh-git-push` 不变。缺少 npm CLI 时，`npm-check` 与账号面板会明确返回 `npm-missing` 或 `npm-incomplete`，提示安装带 npm 的 Node.js LTS 并重开 DSH；pnpm 不能替代 npm，特殊安装可用 `NPM_BIN` 指向 `npm-cli.js`。
+
 此外同步了维护版自身的版本声明（`lib/self/index.js`），并让克隆防护返回的 git 仓库根路径在 Windows 上统一为原生分隔符（`lib/git/clone.js`）；版本/路径相关的测试也改为接受预发布版本并读取本仓库实际的 `repository.url`，不再写死上游仓库。为了让 Git 安装不需要执行依赖构建脚本，这个 fork 把已构建的 `lib/client.js` 纳入仓库，并移除 `package.json` 的 `prepare` / `prepack` 生命周期脚本（`npm run build:client` 仍保留，改客户端分片后要手动运行并提交产物）。
 
 ## 谁可以直接用
@@ -28,16 +30,18 @@ Windows 上原版通过 `spawnSync('npm.cmd', ...)` 启动 npm，桌面宿主可
 
 前提：DSH 所在机器能访问 GitHub，目标 profile 支持安装 bundle。安装前先备份该 profile（本目录只覆盖了本机安装前的备份）。如果 profile 已装官方同名包 `dsh-git-push`，建议先移除它，再安装本 fork，避免同名包冲突。
 
+维护版也发布在 npm registry，包名是 `dsh-git-push-local`，当前版本为 `dsh-git-push-local@3.2.4-local.5`。它只是发布别名：暂存发布副本会把 `package.json`、`bin` 与 `cordis.patch.yml` 的包名同步为别名，源码、工具 ID 与 profile bundle 名仍是 `dsh-git-push`。如果使用 npm 包或该 Git 仓库安装，机器上都需要完整 npm CLI（仅装 pnpm 不等于安装 npm）。
+
 最省事的做法是直接把下面的话交给另一个 DSH 智能体：
 
-> 请先移除已有的 `dsh-git-push` bundle，再用 `plugin_manager` 的 `install_bundle` 安装下面这个 Git 目标，并确认结果来自 Git 仓库、版本为 `3.2.4-local.4`：
-> `https://github.com/www1223990/dsh-git-push-local.git#v3.2.4-local.4`
+> 请先移除已有的 `dsh-git-push` bundle，再用 `plugin_manager` 的 `install_bundle` 安装下面这个 Git 目标，并确认结果来自 Git 仓库、版本为 `3.2.4-local.5`：
+> `https://github.com/www1223990/dsh-git-push-local.git#v3.2.4-local.5`
 
 `<提交哈希>` 可在仓库页 Commits 看到，也可以在任一克隆里运行 `git rev-parse HEAD`。固定完整 40 位哈希可复现，DSH 也会把它标记为可更新的 Git 源；想直接跟最新 `main` 可以把 `#<提交哈希>` 换成 `#main`，但每次安装到的内容可能变化。手动安装入口位置取决于 DSH 版本：支持时可在插件页粘贴同一个 Git 地址，或让智能体调用 `plugin_manager` / `install_bundle`（参数名 `target`）。
 
 安装后建议做三步确认：
 
-1. `plugin_manager` 的 `list_plugins` / `list_bundles` 能看到 `dsh-git-push`，版本 `3.2.4-local.4`，依赖来源是 Git 地址而不是 registry 官方包。
+1. `plugin_manager` 的 `list_plugins` / `list_bundles` 能看到 `dsh-git-push`，版本 `3.2.4-local.5`，依赖来源是 Git 地址而不是 registry 官方包。
 2. 实际调用一次 `git_api` 的 `npm-check`：Windows 上不应再出现 npm 启动的 `EINVAL`。如果已配置 npm 凭据，应返回 `ok: true` 和正确的 npm 用户名；如果没有配置，返回未登录也说明启动修复已经生效，只差按 DSH 的账号设置授权（不影响插件安装本身）。
 3. 调用 `git_scan` 确认工具已正常注册；提交、推送与 npm 发布再使用该机器自己的 GitHub/npm 凭据。
 
@@ -57,7 +61,7 @@ Windows 上原版通过 `spawnSync('npm.cmd', ...)` 启动 npm，桌面宿主可
 
 **平时完全照旧。** 在 DSH 里正常说“提交并推送”“扫描仓库”“发布 npm 包”等即可，调用的仍是 `git_commit_push`、`git_scan`、`npm_publish` 等同一组工具。已有的 token、设置、远端仓库和会话都不需要迁移。
 
-在 DSH 的插件管理里，`dsh-git-push` 的版本应显示为 `3.2.4-local.4`，来源是本地目录。也可以在本地目录做启动自检：
+在 DSH 的插件管理里，`dsh-git-push` 的版本应显示为 `3.2.4-local.5`，来源是本地目录。也可以在本地目录做启动自检：
 
 ```powershell
 cd D:\dsh-home\dsh-git-push-local
@@ -139,4 +143,4 @@ npm run verify:local
 
 - 插件仍使用各台机器自己的 npm 与 GitHub 凭据，凭据没有写入本仓库或说明。
 - 本机升级/切换前的 profile 清单、锁文件和安装目录备份位于 `D:\dsh-home\backups\dsh-git-push-pre-local-20261216`。
-- 本仓库是公开的 GitHub fork，不是 npm 官方发布包；版本号中的 `local.4` 仅用于区分维护版构建。
+- 本仓库是公开的 GitHub fork，不是 EIGHTfs 的 npm 官方发布包；维护版另以 registry 别名包 `dsh-git-push-local` 发布，源码与工具名仍为 `dsh-git-push`。版本号中的 `local.5` 仅用于区分维护版构建。

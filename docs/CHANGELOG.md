@@ -15,7 +15,8 @@
 
 | 版本 | 内容 |
 |------|------|
-| **3.2.4-local.4**（当前） | **适配 DSH 0.3.0-rc.3 的本地仓库扫描回归。** 进入本地仓库标签时主动读取列表，不再一直加载；Electron 宿主以 `ELECTRON_RUN_AS_NODE=1` 启动扫描子进程，启动失败、stderr 与非零退出如实上报，前端不再把失败或轮次耗尽报成完成；扫描脚本改用统一 JSONL 索引读写与文件 URL 动态导入，不再写出旧格式导致读到 0 个仓库；Windows 完整路径优先匹配并规范化盘符与分隔符，避免回退同名仓库。已在 DSH 0.3.0-rc.3 真机验证设置页、GitHub 凭据、云端 6 个仓库与本地扫描 4 个仓库。 |
+| **3.2.4-local.5**（当前） | **修复 npm 别名发布包安装与缺少 npm CLI 的诊断。** 发布暂存副本把 `package.json` 与 `cordis.patch.yml` 的包名同步为 `dsh-git-push-local`，代码与工具 ID 保持 `dsh-git-push`；缺少 npm CLI 时明确返回 `npm-missing`/`npm-incomplete` 并提示安装 Node.js LTS（pnpm 不能替代）。 |
+| 3.2.4-local.4 | **适配 DSH 0.3.0-rc.3 的本地仓库扫描回归。** 进入本地仓库标签时主动读取列表，不再一直加载；Electron 宿主以 `ELECTRON_RUN_AS_NODE=1` 启动扫描子进程，启动失败、stderr 与非零退出如实上报，前端不再把失败或轮次耗尽报成完成；扫描脚本改用统一 JSONL 索引读写与文件 URL 动态导入，不再写出旧格式导致读到 0 个仓库；Windows 完整路径优先匹配并规范化盘符与分隔符，避免回退同名仓库。已在 DSH 0.3.0-rc.3 真机验证设置页、GitHub 凭据、云端 6 个仓库与本地扫描 4 个仓库。 |
 | 3.2.4-local.3 | **新增 DSH 升级前兼容性自检与安全停用。** 启动时探测 Cordis、宿主工具/消息接口与真实配置 Schema：缺启动必需接口时记录 `blocked` 并安全停用，不再把异常抛进 Host；缺可选接口时 `degraded` 并跳过对应功能；接线异常记录 `failed`。诊断写入 `<DSH_HOME>/git-push/compat-status.json`（脱敏、0600、不读凭据）。新增只读 `npm run compat:check`（支持 `-- --json`），升级前可借真实 DSH Cordis 运行环境预演接口兼容性。 |
 | 3.2.4-local.2 | **紧急修复：DSH 0.3.0-rc.2 下设置读取链路崩溃（`settings/describe` 失败后被弹窗退出）。** 设置 schema 改用真实 `@deepseek-ai/schemastery`，现代宿主不再调用不兼容的 `settings.configure()` / `settings.describe()`；保留旧宿主 `register()` 兼容分支；GitHub token 仍按官方 `role('secret')` / `redactSecrets` 脱敏。 |
 | 3.2.4 | **授权成功不再慢 26 秒**：登录名查询从落盘关键路径移到后台——原先 `await fetchGithubLogin()` 向 GitHub 查 `/user`，本机 DNS 被污染时走 IP 竞速→DNS 回退，8s 主超时 + 回退上限叠加实测约 26 秒，表现为「GitHub 已授权成功，插件半分钟才显示已连接」。现在 token 与元数据（login 暂空）先同步落盘立即返回，登录名用 3s 独立上限后台补写（键级合并只补 login，失败留空、下次重新检测再查）。新增「/user 挂起时 poll 仍立刻返回且 token 已落盘」测试钉死该语义。 |
