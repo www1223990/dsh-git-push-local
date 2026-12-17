@@ -1,6 +1,7 @@
 /**
- * 维护版 npm 发布清单回归：暂存副本改包名时必须同时改 package.json 与 cordis.patch.yml，
- * 且不能污染本地源码（本地 link 安装仍用 dsh-git-push）。
+ * 维护版 npm 发布清单回归：暂存副本改包名时必须同时改 package.json、
+ * cordis.patch.yml 与 __ModuleLoader__.load 的注册 id，且不能污染本地源码
+ * （本地 link 安装仍用 dsh-git-push）。
  */
 import assert from 'node:assert/strict';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -21,6 +22,7 @@ test('[npm-release] 暂存副本使用 dsh-git-push-local，清单文件同步�
     const staged = JSON.parse(readFileSync(join(outDir, 'package.json'), 'utf8'));
     assert.equal(r.ok, true);
     assert.equal(staged.name, PUBLISH_PACKAGE);
+    assert.equal(r.clientModuleId, PUBLISH_PACKAGE);
     assert.equal(staged.version, source.version);
     assert.deepEqual(staged.bin, { 'git-sluice': 'cli.mjs', 'tool-sluice': 'cli-tool.mjs' });
     assert.ok(staged.files.includes('cordis.patch.yml'));
@@ -33,9 +35,14 @@ test('[npm-release] 暂存副本使用 dsh-git-push-local，清单文件同步�
     assert.doesNotMatch(patch, /^\s*name: dsh-git-push\s*$/m);
     assert.match(patch, /^\s*- id: dsh-git-push\s*$/m);
 
+    const stagedClient = readFileSync(join(outDir, 'lib', 'client.js'), 'utf8');
+    assert.match(stagedClient, /^window\.__ModuleLoader__\.load\(\{\r?\n\s*id: 'dsh-git-push-local',$/m);
+    assert.doesNotMatch(stagedClient, /^window\.__ModuleLoader__\.load\(\{\r?\n\s*id: 'dsh-git-push',$/m);
+
     const original = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
     assert.equal(original.name, SOURCE_PACKAGE);
     assert.match(readFileSync(join(ROOT, 'cordis.patch.yml'), 'utf8'), /^\s*name: dsh-git-push\s*$/m);
+    assert.match(readFileSync(join(ROOT, 'lib', 'client.js'), 'utf8'), /^window\.__ModuleLoader__\.load\(\{\r?\n\s*id: 'dsh-git-push',$/m);
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }

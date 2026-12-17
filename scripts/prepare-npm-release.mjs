@@ -3,8 +3,9 @@
  * 为维护版生成可发布的 npm 暂存目录（不修改源码仓库、不发布、不接触凭据）。
  *
  * 为什么需要：上游官方包 dsh-git-push 不属于本账号，维护版在 npm 上以别名
- *   dsh-git-push-local 发布。改名必须同时覆盖 package.json 和 cordis.patch.yml，
- *   否则 DSH 安装 npm 包时会拿旧插件行名去找新包而失败。
+ *   dsh-git-push-local 发布。改名必须同时覆盖 package.json、cordis.patch.yml
+ *   和 lib/client.js 的 __ModuleLoader__.load 注册 id：DSH 以 package.json 的
+ *   name 作为客户端模块 id，只改前两处会让页面报 loaded without registering。
  *
  * 用法：
  *   node scripts/prepare-npm-release.mjs --out D:\dsh-home\cache\npm-fork-publish\local.5
@@ -85,7 +86,24 @@ export function prepareNpmRelease({ root = DEFAULT_ROOT, outDir, packageName = P
   if (!new RegExp(`^\\s*name:\\s*${packageName}\\s*$`, 'm').test(patch)) throw new Error('cordis.patch.yml 包名改写失败');
   writeFileSync(patchPath, patch, 'utf8');
 
-  return { ok: true, root: rootAbs, outDir: outAbs, name: packageName, version: pkg.version, copied };
+  // 3) DSH client-modules 以 package.json 的 name 作为模块 id，并要求
+  //    __ModuleLoader__.load({ id }) 用同一个 id 注册。只改包名会让浏览器报
+  //    loaded without registering，因此发布副本必须同步改写客户端注册 id。
+  //    仅改文件最前面的模块注册块，不能动后面的 UI slot id 等内部标识。
+  const clientPath = join(outAbs, 'lib', 'client.js');
+  if (!existsSync(clientPath)) throw new Error('发布副本缺少 lib/client.js');
+  let client = readFileSync(clientPath, 'utf8');
+  const loadHead = /^([ \t]*window\.__ModuleLoader__\.load\(\{[ \t]*\r?\n[ \t]*id:[ \t]*)(['"])dsh-git-push\2/m;
+  const loadMatches = [...client.matchAll(new RegExp(loadHead.source, 'gm'))];
+  if (loadMatches.length !== 1) {
+    throw new Error(`lib/client.js 应恰有一处顶层 __ModuleLoader__.load 注册 id=dsh-git-push，实际 ${loadMatches.length} 处`);
+  }
+  client = client.replace(loadHead, (_matched, prefix) => `${prefix}'${packageName}'`);
+  const registeredId = client.match(/^[ \t]*window\.__ModuleLoader__\.load\(\{[ \t]*\r?\n[ \t]*id:[ \t]*['"]([^'"]+)['"]/m)?.[1];
+  if (registeredId !== packageName) throw new Error(`lib/client.js 客户端注册 id 改写失败（得到 ${registeredId ?? '无'}）`);
+  writeFileSync(clientPath, client, 'utf8');
+
+  return { ok: true, root: rootAbs, outDir: outAbs, name: packageName, clientModuleId: registeredId, version: pkg.version, copied };
 }
 
 const cli = parseArgs(process.argv.slice(2));
